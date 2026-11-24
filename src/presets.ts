@@ -946,38 +946,84 @@ export const PRESETS: Preset[] = [
     slug: 'voter-id-epic-photo-resize',
     category: 'passport-id',
     categoryLabel: 'Passport & ID',
-    title: 'Voter ID (EPIC) Photo Resizer (ECI Voters Portal)',
-    h1: 'Voter ID (EPIC) Photo Resizer for ECI Portal (Form 6 / 8)',
-    metaTitle: 'Voter ID Photo Resizer Online – Election Commission of India',
-    metaDescription: 'Resize photograph for Voter ID card (Form 6 new voter registration, Form 8 correction) on voters.eci.gov.in. Under 2MB / under 50KB JPG format.',
-    intro: 'Registering as a new voter or updating details on your Election Photo Identity Card (EPIC) through the Election Commission of India portal (voters.eci.gov.in or Voter Helpline App) requires uploading a clear passport-style color photograph. The portal accepts JPG or JPEG images with a file size typically under 2 MB, but optimizing to around 50 KB to 100 KB ensures fast server processing and avoids upload timeouts. Use our tool to crop your portrait to standard 3.5cm x 4.5cm dimensions.',
+    title: 'Voter ID (EPIC) Photo Resizer Online (ECI Form 6 & Form 8)',
+    h1: 'Voter ID (EPIC) Photo Resizer Online for ECI Portal (Form 6 & Form 8)',
+    metaTitle: 'Voter ID (EPIC) Photo Resizer Online – ECI Form 6 & 8 Photo Size',
+    metaDescription: 'Free Voter ID (EPIC) photo resizer for ECI Voters Portal (voters.eci.gov.in) & Voter Helpline App. Resize passport photo to 3.5x4.5 cm (413x531 px / 200x230 px), under 2MB or 20KB-200KB JPG for Form 6 & Form 8.',
+    intro: `Applying for a new Voter ID card (Form 6), Overseas Voter registration (Form 6A), or updating your photograph on an existing Election Photo Identity Card / EPIC (Form 8) via the Election Commission of India (ECI) Voters Service Portal (voters.eci.gov.in), NVSP, or the Voter Helpline App requires uploading a properly sized passport-style color photograph.
+
+Officially, the ECI Voters Portal accepts photographs in JPG or JPEG format with a maximum file size under 2 MB. However, uploading unresized 5 MB–12 MB smartphone portraits frequently triggers gateway timeouts, aspect ratio distortion, or server upload failures on voters.eci.gov.in and state CEO portals. Optimizing your Voter ID photo to 3.5 cm x 4.5 cm (413 x 531 pixels at 300 DPI, or 200 x 230 pixels compact) and compressing the JPG between 20 KB and 200 KB (or under 50 KB) ensures instant upload acceptance with crisp facial clarity.
+
+Use the tabs above to resize your Voter ID passport photo (Standard 3.5x4.5 cm or Compact 200x230 px) or compress your supporting age/address proof documents (Aadhaar, utility bill, birth certificate) under 2 MB — 100% free and private in your browser.`,
     steps: [
-      'Upload a front-facing passport photograph with a light background.',
-      'Check the preview and face alignment.',
-      'The resizer produces a clean JPG file under the recommended size.',
-      'Download and upload to Form 6 or Form 8 on the National Voters Service Portal.'
+      'Select your Voter ID format tab: Standard Photo (3.5x4.5 cm / 413x531 px), Compact Photo (200x230 px under 50KB), or Supporting Proof Document.',
+      'Upload a clear, front-facing color photograph taken against a plain white or light background without sunglasses or caps.',
+      'Our in-browser resizer automatically crops to the 3.5:4.5 passport ratio, sets exact pixel dimensions, and compresses the JPG file cleanly.',
+      'Download the ready-to-upload JPG and submit it in Form 6 or Form 8 on voters.eci.gov.in or the Voter Helpline App.'
     ],
     faqs: [
       {
-        question: 'What is the required photo size for Voter ID registration?',
-        answer: 'The ECI portal requires a passport photograph in JPG/JPEG format under 2 MB, with dimensions 3.5 cm x 4.5 cm (recommended 413 x 531 pixels at 300 DPI).'
+        question: 'What is the required photo size and format for Voter ID (EPIC) registration on voters.eci.gov.in?',
+        answer: 'The Election Commission of India (ECI) Voters Service Portal requires a recent front-facing passport-size color photograph in JPG/JPEG format under 2 MB. Standard dimensions are 3.5 cm x 4.5 cm (413 x 531 pixels at 300 DPI), and keeping the file weight between 20 KB and 200 KB ensures instant upload without portal timeouts.'
+      },
+      {
+        question: 'What are the pixel dimensions for a Voter ID photo in Form 6 and Form 8?',
+        answer: 'The standard passport dimension for Form 6 (new voter registration) and Form 8 (EPIC photo correction or replacement) is 3.5 cm width by 4.5 cm height, which equals 413 x 531 pixels at 300 DPI. Some regional or state CEO forms also recommend a compact 200 x 230 pixels JPG under 50 KB — both options are available as one-click tabs on this page.'
+      },
+      {
+        question: 'Why does the ECI Voters Portal reject my Voter ID photo upload?',
+        answer: 'Common rejection causes include uploading HEIC/PNG/WebP screenshots instead of a true JPG/JPEG file, exceeding the 2 MB file size ceiling, dark or patterned backgrounds, shadows over the face, or wrong aspect ratio cropping. Our tool converts PNG, WebP, HEIC, and AVIF files into a compliant pure-background JPG automatically.'
+      },
+      {
+        question: 'How do I change or update my photo on my Voter ID (EPIC) card using Form 8?',
+        answer: 'Log in to voters.eci.gov.in or the Voter Helpline App, choose "Form 8 – Shifting of Residence / Correction of Entries in Existing Electoral Roll", select "Correction of Photo / My Photo", upload your resized 3.5x4.5 cm JPG photograph prepared with this tool, and submit with your Aadhaar or identity verification.'
+      },
+      {
+        question: 'Can I also resize my age proof or address proof document for Voter ID Form 6?',
+        answer: 'Yes. Switch to the "Voter ID Proof Document" tab above to compress scanned copies of your Aadhaar card, passport, electricity bill, or birth certificate into a clear, readable JPG under 500 KB (well within the ECI portal 2 MB upload limit).'
       }
     ],
-    related: ['aadhaar-card-photo-resize', 'pan-card-photo-signature-resize', 'driving-licence-sarathi-photo-signature'],
-    lastUpdated: '2026-10-01',
+    related: [
+      'aadhaar-card-photo-resize',
+      'pan-card-photo-signature-resize',
+      'indian-passport-photo-resize',
+      'driving-licence-sarathi-photo-signature',
+      'resize-image-to-50kb'
+    ],
+    lastUpdated: '2026-11-24',
     verified: true,
     sourceUrl: 'https://voters.eci.gov.in',
     items: [
       {
         id: 'photo',
-        label: 'Voter ID Photo (3.5 x 4.5 cm)',
+        label: 'Voter ID Photo – Standard (3.5x4.5 cm, 10-200 KB)',
         widthPx: 413,
         heightPx: 531,
-        minKB: 20,
-        maxKB: 100,
+        minKB: 10,
+        maxKB: 200,
         allowedFormats: ['image/jpeg'],
         dimensionCm: '3.5 x 4.5 cm',
         aspectRatio: '35:45',
+      },
+      {
+        id: 'photo-compact',
+        label: 'Voter ID Photo – Compact (200x230 px, Under 50 KB)',
+        widthPx: 200,
+        heightPx: 230,
+        minKB: 10,
+        maxKB: 48,
+        allowedFormats: ['image/jpeg'],
+        dimensionCm: '3.5 x 4.5 cm',
+        aspectRatio: '35:45',
+      },
+      {
+        id: 'proof-document',
+        label: 'Age / Address Proof Document (< 2MB / Under 500 KB)',
+        widthPx: 1200,
+        heightPx: 1600,
+        minKB: 40,
+        maxKB: 500,
+        allowedFormats: ['image/jpeg', 'image/png'],
       }
     ]
   },

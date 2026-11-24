@@ -119,11 +119,11 @@ export const Dropzone: React.FC<DropzoneProps> = ({
 
   const handleFiles = useCallback((files: FileList | File[]) => {
     const validFiles: File[] = [];
-    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/bmp', 'image/gif'];
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/bmp', 'image/gif', 'image/avif', 'image/heic', 'image/heif'];
 
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-      if (validTypes.includes(file.type) || file.name.match(/\.(jpe?g|png|webp|bmp|gif)$/i)) {
+      if (validTypes.includes(file.type) || file.name.match(/\.(jpe?g|png|webp|bmp|gif|avif|heic|heif)$/i)) {
         validFiles.push(file);
       }
     }
@@ -334,7 +334,7 @@ export const Dropzone: React.FC<DropzoneProps> = ({
         ref={fileInputRef}
         type="file"
         multiple
-        accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif"
+        accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/heic,image/heif,.heic,.heif"
         onChange={handleInputChange}
         className="hidden"
         id="file-upload-input"

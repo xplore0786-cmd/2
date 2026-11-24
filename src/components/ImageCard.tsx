@@ -43,7 +43,8 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     const filename = generateOutputFilename(
       item.name,
       item.compressedType || item.originalType,
-      item.settings.filenameSuffix
+      item.settings.filenameSuffix,
+      item.settings.presetSlug
     );
     downloadBlob(item.compressedBlob, filename);
   };

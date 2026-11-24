@@ -96,19 +96,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('pan-card-photo-signature-resize')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/pan-card-photo-signature-resize" onClick={(e) => { e.preventDefault(); onNavigate('pan-card-photo-signature-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
                   PAN Card (NSDL / UTIITSL)
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('resize-signature-to-20kb')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
-                  Signature Resizer (10-20KB)
-                </button>
+                <a href="/voter-id-epic-photo-resize" onClick={(e) => { e.preventDefault(); onNavigate('voter-id-epic-photo-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                  Voter ID (EPIC) Photo Resizer
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('passport-photo')} className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
-                  All Passport & ID Tools →
-                </button>
+                <a href="/aadhaar-card-photo-resize" onClick={(e) => { e.preventDefault(); onNavigate('aadhaar-card-photo-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                  Aadhaar Card Photo Resizer
+                </a>
+              </li>
+              <li>
+                <a href="/passport-photo" onClick={(e) => { e.preventDefault(); onNavigate('passport-photo'); }} className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                  All Passport &amp; ID Tools →
+                </a>
               </li>
             </ul>
           </div>

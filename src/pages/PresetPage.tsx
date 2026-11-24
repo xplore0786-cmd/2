@@ -9,7 +9,6 @@ import { CommunityShare } from '../components/CommunityShare';
 import { AffiliateBox } from '../components/AffiliateBox';
 import { 
   ShieldCheck, 
-  AlertTriangle, 
   Calendar, 
   HelpCircle, 
   ChevronRight, 
@@ -18,14 +17,14 @@ import {
   Layers,
   FileCheck,
   Zap,
-  Info
+  Info,
+  RotateCcw
 } from 'lucide-react';
 import { 
   compressSingleImage, 
   downloadAllAsZip, 
   getImageDimensions 
 } from '../lib/compressor';
-import { useI18n } from '../lib/i18n';
 
 interface PresetPageProps {
   preset: Preset;
@@ -38,22 +37,33 @@ export const PresetPage: React.FC<PresetPageProps> = ({
   onNavigate,
   onOpenModal 
 }) => {
-  const { t, language } = useI18n();
   const [selectedItemId, setSelectedItemId] = useState<string>(preset.items[0]?.id || 'default');
   const [items, setItems] = useState<ImageItem[]>([]);
   const [isCompressing, setIsCompressing] = useState<boolean>(false);
   const [zipProgress, setZipProgress] = useState<number | null>(null);
 
+  // Reset selected tab and image queue whenever navigating to a different preset page
+  useEffect(() => {
+    setSelectedItemId(preset.items[0]?.id || 'default');
+    setItems((prev) => {
+      prev.forEach((i) => {
+        if (i.previewUrl) URL.revokeObjectURL(i.previewUrl);
+        if (i.compressedUrl) URL.revokeObjectURL(i.compressedUrl);
+      });
+      return [];
+    });
+  }, [preset.slug, preset.items]);
+
   const activeItemConfig: PresetItem = useMemo(() => {
-    return preset.items.find(i => i.id === selectedItemId) || preset.items[0];
+    return preset.items.find((i) => i.id === selectedItemId) || preset.items[0];
   }, [preset, selectedItemId]);
 
   // Build target settings from the active preset item
-  const itemSettings: ImageSettings = useMemo(() => {
+  const defaultItemSettings: ImageSettings = useMemo(() => {
     return {
       preset: 'target',
-      quality: 0.80,
-      format: (activeItemConfig?.allowedFormats[0] || 'image/jpeg') as any,
+      quality: 0.85,
+      format: (activeItemConfig?.allowedFormats[0] || 'image/jpeg') as ImageSettings['format'],
       resizeMode: activeItemConfig?.widthPx && activeItemConfig?.heightPx ? 'dimensions' : 'original',
       resizePercent: 100,
       maxWidth: activeItemConfig?.widthPx,
@@ -66,11 +76,18 @@ export const PresetPage: React.FC<PresetPageProps> = ({
       filenameSuffix: `-resized-${activeItemConfig?.id || 'doc'}`,
       backgroundColor: activeItemConfig?.background || '#FFFFFF',
       grayscale: activeItemConfig?.grayscale || false,
-      cropAspectRatio: (activeItemConfig?.aspectRatio as any) || 'free',
+      cropAspectRatio: (activeItemConfig?.aspectRatio as ImageSettings['cropAspectRatio']) || 'free',
       presetSlug: preset.slug,
       presetItemId: activeItemConfig?.id,
     };
   }, [preset.slug, activeItemConfig]);
+
+  const [activeSettings, setActiveSettings] = useState<ImageSettings>(defaultItemSettings);
+
+  // Keep activeSettings synced when preset or selected document tab changes
+  useEffect(() => {
+    setActiveSettings(defaultItemSettings);
+  }, [defaultItemSettings]);
 
   // Handle files selected for this preset tab
   const handleFilesSelected = async (newFiles: File[]) => {
@@ -99,7 +116,7 @@ export const PresetPage: React.FC<PresetPageProps> = ({
         originalType: file.type || 'image/jpeg',
         previewUrl: URL.createObjectURL(file),
         status: 'compressing',
-        settings: { ...itemSettings },
+        settings: { ...activeSettings },
       };
 
       try {
@@ -122,19 +139,19 @@ export const PresetPage: React.FC<PresetPageProps> = ({
       newItems.push(newItem);
     }
 
-    setItems(prev => [...newItems, ...prev]);
+    setItems((prev) => [...newItems, ...prev]);
     setIsCompressing(false);
   };
 
   const handleUpdateItemSettings = async (id: string, newSettings: ImageSettings) => {
-    setItems(prev => prev.map(item => item.id === id ? { ...item, settings: newSettings } : item));
-    const target = items.find(i => i.id === id);
+    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, settings: newSettings } : item)));
+    const target = items.find((i) => i.id === id);
     if (!target) return;
 
-    setItems(prev => prev.map(i => i.id === id ? { ...i, status: 'compressing' } : i));
+    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, status: 'compressing' } : i)));
     try {
       const res = await compressSingleImage({ ...target, settings: newSettings });
-      setItems(prev => prev.map(i => i.id === id ? {
+      setItems((prev) => prev.map((i) => (i.id === id ? {
         ...i,
         compressedBlob: res.blob,
         compressedUrl: res.url,
@@ -146,18 +163,81 @@ export const PresetPage: React.FC<PresetPageProps> = ({
         status: 'done',
         meetsTargetRequirement: res.meetsRequirement,
         validationMessage: res.validationMessage,
-      } : i));
+      } : i)));
     } catch (err: any) {
-      setItems(prev => prev.map(i => i.id === id ? { ...i, status: 'error', errorMessage: err?.message } : i));
+      setItems((prev) => prev.map((i) => (i.id === id ? { ...i, status: 'error', errorMessage: err?.message } : i)));
     }
   };
 
+  const handleRecompressItem = async (id: string) => {
+    const target = items.find((i) => i.id === id);
+    if (!target) return;
+    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, status: 'compressing' } : i)));
+    try {
+      const res = await compressSingleImage(target);
+      setItems((prev) => prev.map((i) => (i.id === id ? {
+        ...i,
+        compressedBlob: res.blob,
+        compressedUrl: res.url,
+        compressedSize: res.size,
+        compressedWidth: res.width,
+        compressedHeight: res.height,
+        compressedType: res.mimeType,
+        compressionRatio: res.ratio,
+        status: 'done',
+        meetsTargetRequirement: res.meetsRequirement,
+        validationMessage: res.validationMessage,
+      } : i)));
+    } catch (err: any) {
+      setItems((prev) => prev.map((i) => (i.id === id ? { ...i, status: 'error', errorMessage: err?.message } : i)));
+    }
+  };
+
+  const handleApplySettingsToAll = async () => {
+    if (items.length === 0) return;
+    setIsCompressing(true);
+    const updated = await Promise.all(
+      items.map(async (item) => {
+        const withNewSettings = { ...item, settings: { ...activeSettings } };
+        try {
+          const res = await compressSingleImage(withNewSettings);
+          return {
+            ...withNewSettings,
+            compressedBlob: res.blob,
+            compressedUrl: res.url,
+            compressedSize: res.size,
+            compressedWidth: res.width,
+            compressedHeight: res.height,
+            compressedType: res.mimeType,
+            compressionRatio: res.ratio,
+            status: 'done' as const,
+            meetsTargetRequirement: res.meetsRequirement,
+            validationMessage: res.validationMessage,
+          };
+        } catch (err: any) {
+          return {
+            ...withNewSettings,
+            status: 'error' as const,
+            errorMessage: err?.message || 'Failed',
+          };
+        }
+      })
+    );
+    setItems(updated);
+    setIsCompressing(false);
+  };
+
   const handleRemoveItem = (id: string) => {
-    setItems(prev => prev.filter(i => i.id !== id));
+    setItems((prev) => {
+      const target = prev.find((i) => i.id === id);
+      if (target?.previewUrl) URL.revokeObjectURL(target.previewUrl);
+      if (target?.compressedUrl) URL.revokeObjectURL(target.compressedUrl);
+      return prev.filter((i) => i.id !== id);
+    });
   };
 
   const handleClearAll = () => {
-    items.forEach(i => {
+    items.forEach((i) => {
       if (i.previewUrl) URL.revokeObjectURL(i.previewUrl);
       if (i.compressedUrl) URL.revokeObjectURL(i.compressedUrl);
     });
@@ -171,18 +251,43 @@ export const PresetPage: React.FC<PresetPageProps> = ({
     setTimeout(() => setZipProgress(null), 1500);
   };
 
+  const hubRoute =
+    preset.category === 'govt-jobs'
+      ? 'govt-jobs'
+      : preset.category === 'passport-id'
+      ? 'passport-photo'
+      : preset.category === 'social'
+      ? 'social-media-sizes'
+      : 'resize-by-size';
+
+  const completedCount = items.filter((i) => i.status === 'done').length;
+
   return (
     <div className="space-y-8 pb-16">
       
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-        <button onClick={() => onNavigate('home')} className="hover:text-indigo-600 dark:hover:text-indigo-400">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('home');
+          }}
+          className="hover:text-indigo-600 dark:hover:text-indigo-400"
+        >
           Home
-        </button>
+        </a>
         <ChevronRight className="w-3.5 h-3.5" />
-        <button onClick={() => onNavigate(preset.category === 'govt-jobs' ? 'govt-jobs' : preset.category === 'passport-id' ? 'passport-photo' : 'resize-by-size')} className="hover:text-indigo-600 dark:hover:text-indigo-400">
+        <a
+          href={`/${hubRoute}`}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate(hubRoute);
+          }}
+          className="hover:text-indigo-600 dark:hover:text-indigo-400"
+        >
           {preset.categoryLabel}
-        </button>
+        </a>
         <ChevronRight className="w-3.5 h-3.5" />
         <span className="text-slate-900 dark:text-white font-medium truncate max-w-[200px] sm:max-w-none">
           {preset.title}
@@ -209,6 +314,17 @@ export const PresetPage: React.FC<PresetPageProps> = ({
             <ShieldCheck className="w-3.5 h-3.5" />
             100% In-Browser Privacy
           </span>
+          {preset.sourceUrl && (
+            <a
+              href={preset.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+            >
+              <span>Official Portal Reference</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
         </div>
       </div>
 
@@ -222,7 +338,7 @@ export const PresetPage: React.FC<PresetPageProps> = ({
         {preset.items.length > 1 && (
           <div className="space-y-2">
             <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Select Document to Resize:
+              Select Document / Size Variant:
             </label>
             <div className="flex flex-wrap gap-2">
               {preset.items.map((item) => (
@@ -230,7 +346,7 @@ export const PresetPage: React.FC<PresetPageProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedItemId(item.id)}
-                  className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                  className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     selectedItemId === item.id
                       ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -246,11 +362,11 @@ export const PresetPage: React.FC<PresetPageProps> = ({
         {/* Specifications summary box */}
         <div className="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-slate-700 dark:text-slate-300">
-            {activeItemConfig.minKB !== undefined && activeItemConfig.maxKB !== undefined && (
+            {activeItemConfig.maxKB !== undefined && (
               <div>
                 <span className="text-slate-400 block text-[10px] uppercase font-bold">Target Weight</span>
                 <span className="font-bold text-slate-900 dark:text-white">
-                  {activeItemConfig.minKB} KB - {activeItemConfig.maxKB} KB
+                  {activeItemConfig.minKB ? `${activeItemConfig.minKB} KB - ${activeItemConfig.maxKB} KB` : `Under ${activeItemConfig.maxKB} KB`}
                 </span>
               </div>
             )}
@@ -271,16 +387,29 @@ export const PresetPage: React.FC<PresetPageProps> = ({
               </div>
             )}
             <div>
-              <span className="text-slate-400 block text-[10px] uppercase font-bold">Format</span>
+              <span className="text-slate-400 block text-[10px] uppercase font-bold">Output Format</span>
               <span className="font-bold text-slate-900 dark:text-white">
-                {activeItemConfig.allowedFormats.map(f => f.replace('image/', '').toUpperCase()).join(', ')}
+                {activeItemConfig.allowedFormats.map((f) => f.replace('image/', '').toUpperCase()).join(', ')}
               </span>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">
-            <Zap className="w-3.5 h-3.5" />
-            <span>Preset Auto-Configured</span>
+          <div className="flex items-center gap-2">
+            {items.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setActiveSettings(defaultItemSettings)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-semibold text-[11px] cursor-pointer"
+                title="Reset settings to preset defaults"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Reset Defaults</span>
+              </button>
+            )}
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">
+              <Zap className="w-3.5 h-3.5" />
+              <span>Preset Auto-Configured</span>
+            </div>
           </div>
         </div>
 
@@ -288,16 +417,22 @@ export const PresetPage: React.FC<PresetPageProps> = ({
         <Dropzone
           onFilesSelected={handleFilesSelected}
           isProcessing={isCompressing}
-          acceptedFormats={activeItemConfig.allowedFormats.map(f => `.${f.replace('image/', '')}`).join(', ')}
+          acceptedFormats={`Outputs ${activeItemConfig.allowedFormats.map((f) => f.replace('image/', '').toUpperCase()).join('/')} • Accepts JPG, PNG, WebP, HEIC, AVIF`}
         />
 
         {/* Action Controls & Batch stats */}
         {items.length > 0 && (
           <>
             <GlobalControls
-              items={items}
-              onDownloadAllZip={handleDownloadAllZip}
+              settings={activeSettings}
+              onChangeSettings={setActiveSettings}
+              onApplyToAll={handleApplySettingsToAll}
+              onCompressAll={handleApplySettingsToAll}
+              onDownloadZip={handleDownloadAllZip}
               onClearAll={handleClearAll}
+              totalImages={items.length}
+              completedImages={completedCount}
+              isCompressing={isCompressing}
               zipProgress={zipProgress}
             />
 
@@ -305,8 +440,13 @@ export const PresetPage: React.FC<PresetPageProps> = ({
             <ImageList
               items={items}
               onUpdateSettings={handleUpdateItemSettings}
-              onRemoveItem={handleRemoveItem}
-              onOpenBeforeAfter={(item) => onOpenModal && onOpenModal(item)}
+              onRecompress={handleRecompressItem}
+              onRemove={handleRemoveItem}
+              onPreview={(item) => onOpenModal && onOpenModal(item)}
+              onDownloadAllZip={handleDownloadAllZip}
+              onClearAll={handleClearAll}
+              isCompressing={isCompressing}
+              zipProgress={zipProgress}
             />
           </>
         )}
@@ -322,7 +462,7 @@ export const PresetPage: React.FC<PresetPageProps> = ({
         </div>
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
           <Zap className="w-6 h-6 text-indigo-500 mx-auto mb-2" />
-          <h4 className="text-xs font-bold text-slate-900 dark:text-white">Unlimited & Free</h4>
+          <h4 className="text-xs font-bold text-slate-900 dark:text-white">Unlimited &amp; Free</h4>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Zero login walls, zero fees, unlimited resizes</p>
         </div>
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
@@ -346,7 +486,7 @@ export const PresetPage: React.FC<PresetPageProps> = ({
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
             About {preset.title}
           </h2>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+          <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base whitespace-pre-line">
             {preset.intro}
           </p>
         </div>
@@ -418,15 +558,18 @@ export const PresetPage: React.FC<PresetPageProps> = ({
             </h3>
             <div className="flex flex-wrap gap-2">
               {preset.related.map((relSlug) => (
-                <button
+                <a
                   key={relSlug}
-                  type="button"
-                  onClick={() => onNavigate(relSlug)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
+                  href={`/${relSlug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(relSlug);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors capitalize"
                 >
                   <span>{relSlug.replace(/-/g, ' ')}</span>
                   <ArrowRight className="w-3 h-3 text-slate-400" />
-                </button>
+                </a>
               ))}
             </div>
           </div>

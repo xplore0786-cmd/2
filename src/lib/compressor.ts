@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 import { ImageFormat, ImageItem, ImageSettings } from '../types';
 
 export function formatBytes(bytes: number, decimals: number = 2): string {
@@ -234,7 +233,10 @@ function calculateTargetDimensions(
     const maxH = settings.maxHeight || origH;
 
     if (settings.maintainAspectRatio) {
-      const ratio = Math.min(maxW / origW, maxH / origH, 1.0) * scaleFactor;
+      // When an explicit preset is selected, allow fitting directly to target preset pixels (even if source is smaller)
+      const ratio = settings.presetSlug
+        ? Math.min(maxW / origW, maxH / origH) * scaleFactor
+        : Math.min(maxW / origW, maxH / origH, 1.0) * scaleFactor;
       targetW = Math.max(1, Math.round(origW * ratio));
       targetH = Math.max(1, Math.round(origH * ratio));
     } else {
@@ -379,7 +381,7 @@ export async function compressSingleImage(
       : maxBytes * 0.92;
 
     let minQ = 0.05;
-    let maxQ = 0.98;
+    let maxQ = 1.0;
     let bestBlob: Blob | null = null;
     let scale = 1.0;
 
@@ -494,10 +496,12 @@ export async function downloadAllAsZip(
   items: ImageItem[],
   onProgress?: (percent: number) => void
 ): Promise<void> {
-  const zip = new JSZip();
   const completedItems = items.filter((item) => item.status === 'done' && item.compressedBlob);
 
   if (completedItems.length === 0) return;
+
+  const JSZip = (await import('jszip')).default;
+  const zip = new JSZip();
 
   const total = completedItems.length;
   completedItems.forEach((item, index) => {

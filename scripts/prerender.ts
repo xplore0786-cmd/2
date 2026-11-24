@@ -84,9 +84,9 @@ Historically, job seekers were forced to visit crowded local cyber cafes or purc
 // Hub 2: Passport Photo
 routes.push({
   route: 'passport-photo',
-  title: `Passport Photo & ID Card Resizers (Indian Passport 35x45mm, US Visa, PAN) – ${SITE_NAME}`,
+  title: `Passport Photo, Voter ID (EPIC) & ID Card Resizers (35x45mm, US Visa, PAN) – ${SITE_NAME}`,
   h1: 'Passport Photo & ID Card Resizers',
-  description: 'Format passport and visa photos to official ICAO dimensions: 35x45 mm, 2x2 inch, 600x600 px, PAN card, and Aadhaar card. 100% free and in-browser.',
+  description: 'Format passport, Voter ID (EPIC), and visa photos to official dimensions: 35x45 mm, 2x2 inch, 600x600 px, PAN card, and Aadhaar card. 100% free and in-browser.',
   intro: `Official biometric travel and citizenship identification documents—such as national passports, consular tourist and business visas, Permanent Account Number (PAN) cards, Aadhaar cards, Voter ID (EPIC) cards, and state driving licences—must adhere rigorously to international biometric standards codified by the International Civil Aviation Organization (ICAO Doc 9303). Modern automated border inspection gates (e-Gates), high-throughput airport biometric scanners, and diplomatic consular review systems rely heavily on automated facial recognition software to match live traveler geometry against digital photos stored in microchips and government databases.
 
 Even trivial photographic defects—such as improper head tilt, an unacceptable face-to-frame coverage ratio, reflections or glare across spectacles, faint background shadows, or non-compliant digital resolutions—cause immediate administrative rejections at Passport Seva Kendras (PSK), Post Office Passport Seva Kendras (POPSK), VFS Global visa application centers, or during online DS-160 visa portal processing. For instance, Indian passport and Schengen visa standards require an exact 35 mm by 45 mm dimension with the applicant face occupying between 70% and 80% of the vertical frame against an off-white background. In contrast, United States visa guidelines demand a 2 inch by 2 inch (600x600 pixels) square image under 240 KB with zero eyeglasses allowed under any circumstances.
@@ -276,7 +276,7 @@ for (const preset of PRESETS) {
     categoryLabel: preset.categoryLabel,
     categorySlug: preset.category,
     categoryHubUrl: hubUrl,
-    itemsSummary: preset.items.map(i => `${i.label} (${i.minKB ? `${i.minKB}-${i.maxKB}KB` : `${i.maxKB}KB`})`).join(', '),
+    itemsSummary: preset.items.map(i => `${i.label} (${i.minKB ? `${i.minKB}-${i.maxKB}KB` : i.maxKB ? `Under ${i.maxKB}KB` : 'Auto'})`).join(', '),
   });
 }
 

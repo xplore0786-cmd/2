@@ -1,11 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { 
-  onAuthStateChanged, 
-  signInWithPopup, 
-  signOut as fbSignOut,
-  AuthError
-} from 'firebase/auth';
-import { auth, googleAuthProvider } from '../lib/firebase';
+import type { AuthError } from 'firebase/auth';
+import { ENABLE_ACCOUNTS } from '../config';
 
 export interface AuthUser {
   uid: string;
@@ -34,13 +29,20 @@ const GUEST_STORAGE_KEY = 'isr_guest_user';
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!ENABLE_ACCOUNTS ? false : true);
   const [error, setError] = useState<string | null>(null);
   const [unauthorizedDomain, setUnauthorizedDomain] = useState<string | null>(null);
   const [configMissingModalOpen, setConfigMissingModalOpen] = useState(false);
 
   useEffect(() => {
-    // Check if guest user session exists
+    if (!ENABLE_ACCOUNTS) {
+      setLoading(false);
+      return;
+    }
+
+    let unsubscribe: (() => void) | undefined;
+    let cancelled = false;
+
     try {
       const savedGuest = sessionStorage.getItem(GUEST_STORAGE_KEY);
       if (savedGuest) {
@@ -50,45 +52,60 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       // ignore storage access issues
     }
 
-    const unsubscribe = onAuthStateChanged(
-      auth,
-      (currentUser) => {
-        if (currentUser) {
-          setUser({
-            uid: currentUser.uid,
-            displayName: currentUser.displayName,
-            email: currentUser.email,
-            photoURL: currentUser.photoURL,
-            isAnonymous: currentUser.isAnonymous,
-          });
-        } else {
-          // If no firebase user, keep guest if present
-          try {
-            const savedGuest = sessionStorage.getItem(GUEST_STORAGE_KEY);
-            if (savedGuest) {
-              setUser(JSON.parse(savedGuest));
-            } else {
+    Promise.all([
+      import('firebase/auth'),
+      import('../lib/firebase'),
+    ]).then(([{ onAuthStateChanged }, { auth }]) => {
+      if (cancelled) return;
+      unsubscribe = onAuthStateChanged(
+        auth,
+        (currentUser) => {
+          if (currentUser) {
+            setUser({
+              uid: currentUser.uid,
+              displayName: currentUser.displayName,
+              email: currentUser.email,
+              photoURL: currentUser.photoURL,
+              isAnonymous: currentUser.isAnonymous,
+            });
+          } else {
+            try {
+              const savedGuest = sessionStorage.getItem(GUEST_STORAGE_KEY);
+              if (savedGuest) {
+                setUser(JSON.parse(savedGuest));
+              } else {
+                setUser(null);
+              }
+            } catch {
               setUser(null);
             }
-          } catch {
-            setUser(null);
           }
+          setLoading(false);
+        },
+        (err) => {
+          console.warn('Firebase Auth state notice:', err.message);
+          setLoading(false);
         }
-        setLoading(false);
-      },
-      (err) => {
-        console.warn('Firebase Auth state notice:', err.message);
-        setLoading(false);
-      }
-    );
+      );
+    }).catch(() => {
+      if (!cancelled) setLoading(false);
+    });
 
-    return () => unsubscribe();
+    return () => {
+      cancelled = true;
+      if (unsubscribe) unsubscribe();
+    };
   }, []);
 
   const signInWithGoogle = async (): Promise<AuthUser | null> => {
+    if (!ENABLE_ACCOUNTS) return null;
     setError(null);
     setUnauthorizedDomain(null);
     try {
+      const [{ signInWithPopup }, { auth, googleAuthProvider }] = await Promise.all([
+        import('firebase/auth'),
+        import('../lib/firebase'),
+      ]);
       const result = await signInWithPopup(auth, googleAuthProvider);
       const authenticatedUser: AuthUser = {
         uid: result.user.uid,
@@ -97,7 +114,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         photoURL: result.user.photoURL,
         isAnonymous: result.user.isAnonymous,
       };
-      // Clean guest session if any
       try {
         sessionStorage.removeItem(GUEST_STORAGE_KEY);
       } catch {
@@ -109,7 +125,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const authErr = err as AuthError;
 
       if (authErr.code === 'auth/popup-closed-by-user') {
-        // User closed the popup before completing sign-in
         setError(null);
       } else if (authErr.code === 'auth/configuration-not-found') {
         console.warn('Google Sign-in provider not enabled in Firebase Console');
@@ -163,11 +178,17 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     } catch {
       // ignore
     }
-    try {
-      await fbSignOut(auth);
-    } catch (err: unknown) {
-      const authErr = err as AuthError;
-      console.warn('Sign-out notice:', authErr.message);
+    if (ENABLE_ACCOUNTS) {
+      try {
+        const [{ signOut: fbSignOut }, { auth }] = await Promise.all([
+          import('firebase/auth'),
+          import('../lib/firebase'),
+        ]);
+        await fbSignOut(auth);
+      } catch (err: unknown) {
+        const authErr = err as AuthError;
+        console.warn('Sign-out notice:', authErr.message);
+      }
     }
     setUser(null);
   };

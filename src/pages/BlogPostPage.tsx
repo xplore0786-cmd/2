@@ -1,5 +1,6 @@
 import React from 'react';
-import { BlogPost } from '../blogData';
+import { BlogPost, getBlogPostBySlug } from '../blogData';
+import { NotFoundPage } from './NotFoundPage';
 import { 
   Calendar, 
   Clock, 
@@ -15,11 +16,17 @@ import { AdSlot } from '../components/AdSlot';
 import { CommunityShare } from '../components/CommunityShare';
 
 interface BlogPostPageProps {
-  post: BlogPost;
+  post?: BlogPost;
+  slug?: string;
   onNavigate: (route: string) => void;
 }
 
-export const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, onNavigate }) => {
+export const BlogPostPage: React.FC<BlogPostPageProps> = ({ post: propPost, slug, onNavigate }) => {
+  const post = propPost || (slug ? getBlogPostBySlug(slug) : undefined);
+  if (!post) {
+    return <NotFoundPage onNavigate={onNavigate} />;
+  }
+
   // Simple markdown renderer for headers, bold, bullet points, tables
   const renderFormattedContent = (content: string) => {
     const lines = content.trim().split('\n');

@@ -1,33 +1,33 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { BeforeAfterModal } from './components/BeforeAfterModal';
-import { HomePage } from './pages/HomePage';
-import { PresetPage } from './pages/PresetPage';
-import { GovtJobsHubPage } from './pages/GovtJobsHubPage';
-import { PassportPhotoHubPage } from './pages/PassportPhotoHubPage';
-import { ResizeBySizeHubPage } from './pages/ResizeBySizeHubPage';
-import { SocialMediaHubPage } from './pages/SocialMediaHubPage';
-import { BlogHubPage } from './pages/BlogHubPage';
-import { BlogPostPage } from './pages/BlogPostPage';
-import { AboutPage } from './pages/AboutPage';
-import { DisclaimerPage } from './pages/DisclaimerPage';
-import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
-import { TermsPage } from './pages/TermsPage';
-import { ContactPage } from './pages/ContactPage';
-import { PricingPage } from './pages/PricingPage';
-import { SupportPage } from './pages/SupportPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { ImageSizeReducerPage } from './pages/ImageSizeReducerPage';
-import { JpgCompressorPage } from './pages/JpgCompressorPage';
-import { PngCompressorPage } from './pages/PngCompressorPage';
-import { WebpCompressorPage } from './pages/WebpCompressorPage';
-import { SubscriptionModal } from './components/SubscriptionModal';
+const HomePage = lazy(() => import('./pages/HomePage').then(m => ({ default: m.HomePage })));
+const PresetPage = lazy(() => import('./pages/PresetPage').then(m => ({ default: m.PresetPage })));
 import { ImageItem, ImageSettings } from './types';
 import { updatePageMeta } from './lib/seo';
-import { SITE_NAME, SITE_URL } from './config';
-import { getPresetBySlug, PRESETS } from './presets';
-import { getBlogPostBySlug } from './blogData';
+import { SITE_NAME, ENABLE_ACCOUNTS } from './config';
+
+const BeforeAfterModal = lazy(() => import('./components/BeforeAfterModal').then(m => ({ default: m.BeforeAfterModal })));
+const SubscriptionModal = lazy(() => import('./components/SubscriptionModal').then(m => ({ default: m.SubscriptionModal })));
+const GovtJobsHubPage = lazy(() => import('./pages/GovtJobsHubPage').then(m => ({ default: m.GovtJobsHubPage })));
+const PassportPhotoHubPage = lazy(() => import('./pages/PassportPhotoHubPage').then(m => ({ default: m.PassportPhotoHubPage })));
+const ResizeBySizeHubPage = lazy(() => import('./pages/ResizeBySizeHubPage').then(m => ({ default: m.ResizeBySizeHubPage })));
+const SocialMediaHubPage = lazy(() => import('./pages/SocialMediaHubPage').then(m => ({ default: m.SocialMediaHubPage })));
+const BlogHubPage = lazy(() => import('./pages/BlogHubPage').then(m => ({ default: m.BlogHubPage })));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then(m => ({ default: m.BlogPostPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
+const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage').then(m => ({ default: m.DisclaimerPage })));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then(m => ({ default: m.PrivacyPolicyPage })));
+const TermsPage = lazy(() => import('./pages/TermsPage').then(m => ({ default: m.TermsPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
+const PricingPage = lazy(() => import('./pages/PricingPage').then(m => ({ default: m.PricingPage })));
+const SupportPage = lazy(() => import('./pages/SupportPage').then(m => ({ default: m.SupportPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
+const ImageSizeReducerPage = lazy(() => import('./pages/ImageSizeReducerPage').then(m => ({ default: m.ImageSizeReducerPage })));
+const JpgCompressorPage = lazy(() => import('./pages/JpgCompressorPage').then(m => ({ default: m.JpgCompressorPage })));
+const PngCompressorPage = lazy(() => import('./pages/PngCompressorPage').then(m => ({ default: m.PngCompressorPage })));
+const WebpCompressorPage = lazy(() => import('./pages/WebpCompressorPage').then(m => ({ default: m.WebpCompressorPage })));
+import { getPresetBySlug } from './presets';
 import { useI18n } from './lib/i18n';
 import { 
   compressSingleImage, 
@@ -117,6 +117,14 @@ export default function App() {
     // Check if route is a preset
     const preset = getPresetBySlug(clean);
     if (preset) {
+      const presetHub =
+        preset.category === 'govt-jobs'
+          ? 'govt-jobs'
+          : preset.category === 'passport-id'
+          ? 'passport-photo'
+          : preset.category === 'social'
+          ? 'social-media-sizes'
+          : 'resize-by-size';
       updatePageMeta({
         title: `${preset.metaTitle} – ${SITE_NAME}`,
         description: preset.metaDescription,
@@ -124,7 +132,7 @@ export default function App() {
         noindex: !preset.verified, // Exam & ID presets are verified:false -> noindex!
         breadcrumbs: [
           { name: 'Home', url: '/' },
-          { name: preset.categoryLabel, url: `/${preset.category === 'govt-jobs' ? 'govt-jobs' : preset.category === 'passport-id' ? 'passport-photo' : 'resize-by-size'}` },
+          { name: preset.categoryLabel, url: `/${presetHub}` },
           { name: preset.title, url: `/${preset.slug}` }
         ],
         faqs: preset.faqs,
@@ -135,22 +143,24 @@ export default function App() {
     // Check if route is a blog post
     if (clean.startsWith('blog/')) {
       const blogSlug = clean.replace('blog/', '');
-      const post = getBlogPostBySlug(blogSlug);
-      if (post) {
-        updatePageMeta({
-          title: `${post.metaTitle} – ${SITE_NAME}`,
-          description: post.metaDescription,
-          path: clean,
-          isArticle: true,
-          publishedDate: post.publishedDate,
-          breadcrumbs: [
-            { name: 'Home', url: '/' },
-            { name: 'Blog', url: '/blog' },
-            { name: post.title, url: `/blog/${post.slug}` }
-          ],
-        });
-        return;
-      }
+      import('./blogData').then(({ getBlogPostBySlug }) => {
+        const post = getBlogPostBySlug(blogSlug);
+        if (post) {
+          updatePageMeta({
+            title: `${post.metaTitle} – ${SITE_NAME}`,
+            description: post.metaDescription,
+            path: clean,
+            isArticle: true,
+            publishedDate: post.publishedDate,
+            breadcrumbs: [
+              { name: 'Home', url: '/' },
+              { name: 'Blog', url: '/blog' },
+              { name: post.title, url: `/blog/${post.slug}` }
+            ],
+          });
+        }
+      });
+      return;
     }
 
     // Static & Hub pages SEO
@@ -178,8 +188,8 @@ export default function App() {
 
       case 'passport-photo':
         updatePageMeta({
-          title: `Passport Photo & ID Card Resizers (Indian Passport 35x45mm, US Visa, PAN) – ${SITE_NAME}`,
-          description: 'Format passport and visa photos to official ICAO dimensions: 35x45 mm, 2x2 inch, 600x600 px, PAN card, and Aadhaar card. 100% free and in-browser.',
+          title: `Passport Photo, Voter ID (EPIC) & ID Card Resizers (35x45mm, US Visa, PAN) – ${SITE_NAME}`,
+          description: 'Format passport, Voter ID (EPIC), and visa photos to official dimensions: 35x45 mm, 2x2 inch, 600x600 px, PAN card, and Aadhaar card. 100% free and in-browser.',
           path: 'passport-photo',
           breadcrumbs: [
             { name: 'Home', url: '/' },
@@ -493,11 +503,12 @@ export default function App() {
   const renderCurrentPage = () => {
     const clean = currentRoute === 'home' ? '' : currentRoute;
 
-    // 1. Preset pages (SSC, UPSC, Indian Passport, 20KB, etc.)
+    // 1. Preset pages (SSC, UPSC, Indian Passport, Voter ID, 20KB, etc.)
     const preset = getPresetBySlug(clean);
     if (preset) {
       return (
         <PresetPage 
+          key={preset.slug}
           preset={preset} 
           onNavigate={handleNavigate} 
           onOpenModal={(item) => setModalItem(item)} 
@@ -508,11 +519,7 @@ export default function App() {
     // 2. Individual Blog post
     if (clean.startsWith('blog/')) {
       const blogSlug = clean.replace('blog/', '');
-      const post = getBlogPostBySlug(blogSlug);
-      if (post) {
-        return <BlogPostPage post={post} onNavigate={handleNavigate} />;
-      }
-      return <NotFoundPage onNavigate={handleNavigate} />;
+      return <BlogPostPage slug={blogSlug} onNavigate={handleNavigate} />;
     }
 
     // 3. Static & Hub pages
@@ -576,16 +583,88 @@ export default function App() {
         return <PricingPage onNavigate={handleNavigate} />;
 
       case 'image-size-reducer':
-        return <ImageSizeReducerPage onNavigate={handleNavigate} onFilesSelected={handleFilesSelected} />;
+        return (
+          <ImageSizeReducerPage
+            items={items}
+            settings={globalSettings}
+            onChangeSettings={setGlobalSettings}
+            onFilesSelected={handleFilesSelected}
+            onUpdateItemSettings={handleUpdateItemSettings}
+            onRecompressItem={handleRecompressItem}
+            onRemoveItem={handleRemoveItem}
+            onPreviewItem={(item) => setModalItem(item)}
+            onApplySettingsToAll={handleApplySettingsToAll}
+            onCompressAll={handleApplySettingsToAll}
+            onDownloadAllZip={handleDownloadAllZip}
+            onClearAll={handleClearAll}
+            onNavigate={handleNavigate}
+            isCompressing={isCompressing}
+            zipProgress={zipProgress}
+          />
+        );
 
       case 'jpg-compressor':
-        return <JpgCompressorPage onNavigate={handleNavigate} onFilesSelected={handleFilesSelected} />;
+        return (
+          <JpgCompressorPage
+            items={items}
+            settings={globalSettings}
+            onChangeSettings={setGlobalSettings}
+            onFilesSelected={handleFilesSelected}
+            onUpdateItemSettings={handleUpdateItemSettings}
+            onRecompressItem={handleRecompressItem}
+            onRemoveItem={handleRemoveItem}
+            onPreviewItem={(item) => setModalItem(item)}
+            onApplySettingsToAll={handleApplySettingsToAll}
+            onCompressAll={handleApplySettingsToAll}
+            onDownloadAllZip={handleDownloadAllZip}
+            onClearAll={handleClearAll}
+            onNavigate={handleNavigate}
+            isCompressing={isCompressing}
+            zipProgress={zipProgress}
+          />
+        );
 
       case 'png-compressor':
-        return <PngCompressorPage onNavigate={handleNavigate} onFilesSelected={handleFilesSelected} />;
+        return (
+          <PngCompressorPage
+            items={items}
+            settings={globalSettings}
+            onChangeSettings={setGlobalSettings}
+            onFilesSelected={handleFilesSelected}
+            onUpdateItemSettings={handleUpdateItemSettings}
+            onRecompressItem={handleRecompressItem}
+            onRemoveItem={handleRemoveItem}
+            onPreviewItem={(item) => setModalItem(item)}
+            onApplySettingsToAll={handleApplySettingsToAll}
+            onCompressAll={handleApplySettingsToAll}
+            onDownloadAllZip={handleDownloadAllZip}
+            onClearAll={handleClearAll}
+            onNavigate={handleNavigate}
+            isCompressing={isCompressing}
+            zipProgress={zipProgress}
+          />
+        );
 
       case 'webp-compressor':
-        return <WebpCompressorPage onNavigate={handleNavigate} onFilesSelected={handleFilesSelected} />;
+        return (
+          <WebpCompressorPage
+            items={items}
+            settings={globalSettings}
+            onChangeSettings={setGlobalSettings}
+            onFilesSelected={handleFilesSelected}
+            onUpdateItemSettings={handleUpdateItemSettings}
+            onRecompressItem={handleRecompressItem}
+            onRemoveItem={handleRemoveItem}
+            onPreviewItem={(item) => setModalItem(item)}
+            onApplySettingsToAll={handleApplySettingsToAll}
+            onCompressAll={handleApplySettingsToAll}
+            onDownloadAllZip={handleDownloadAllZip}
+            onClearAll={handleClearAll}
+            onNavigate={handleNavigate}
+            isCompressing={isCompressing}
+            zipProgress={zipProgress}
+          />
+        );
 
       default:
         return <NotFoundPage onNavigate={handleNavigate} />;
@@ -606,7 +685,15 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 min-w-0">
-        {renderCurrentPage()}
+        <Suspense
+          fallback={
+            <div className="min-h-[50vh] flex items-center justify-center">
+              <div className="w-8 h-8 border-2 border-indigo-600/30 border-t-indigo-600 rounded-full animate-spin" />
+            </div>
+          }
+        >
+          {renderCurrentPage()}
+        </Suspense>
       </main>
 
       {/* Site Footer */}
@@ -614,15 +701,21 @@ export default function App() {
 
       {/* Before/After Comparison Modal */}
       {modalItem && (
-        <BeforeAfterModal
-          item={modalItem}
-          isOpen={!!modalItem}
-          onClose={() => setModalItem(null)}
-        />
+        <Suspense fallback={null}>
+          <BeforeAfterModal
+            item={modalItem}
+            isOpen={!!modalItem}
+            onClose={() => setModalItem(null)}
+          />
+        </Suspense>
       )}
 
-      {/* Global Subscription Modal (hidden by default) */}
-      <SubscriptionModal />
+      {/* Global Subscription Modal (only loaded when accounts enabled) */}
+      {ENABLE_ACCOUNTS && (
+        <Suspense fallback={null}>
+          <SubscriptionModal />
+        </Suspense>
+      )}
 
     </div>
   );

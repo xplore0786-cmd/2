@@ -79,11 +79,11 @@ export const HomePage: React.FC<HomePageProps> = ({
     const popularSlugs = [
       'ssc-photo-signature-resize',
       'indian-passport-photo-resize',
+      'voter-id-epic-photo-resize',
       'resize-signature-to-20kb',
       'resize-image-to-50kb',
       'us-visa-photo-resize',
       'resize-image-to-100kb',
-      'youtube-thumbnail-resizer-1280x720',
       'pan-card-photo-signature-resize',
     ];
     return PRESETS.filter(p => popularSlugs.includes(p.slug));
