@@ -254,10 +254,11 @@ export const ImageCard: React.FC<ImageCardProps> = ({
             type="button"
             disabled={item.status !== 'done'}
             onClick={handleDownload}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-95 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-semibold shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-95 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+            title={`Download converted ${compExt} image`}
           >
             <Download className="w-3.5 h-3.5" />
-            <span>{t('downloadSingle')}</span>
+            <span>Download {compExt}</span>
           </button>
         </div>
       </div>

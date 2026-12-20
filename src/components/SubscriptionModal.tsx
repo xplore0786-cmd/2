@@ -183,7 +183,7 @@ export const SubscriptionModal: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>Parallel Batch ZIP Downloads</span>
+                    <span>Direct Multi-Image Downloads</span>
                   </div>
                 </div>
               </div>

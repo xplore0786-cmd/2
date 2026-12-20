@@ -87,24 +87,25 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ post: propPost, slug
       if (line.startsWith('### ')) {
         elements.push(
           <h2 key={keyIdx++} className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-8 mb-3">
-            {line.replace('### ', '')}
+            {renderInlineFormatting(line.replace('### ', ''))}
           </h2>
         );
       } else if (line.startsWith('#### ')) {
         elements.push(
           <h3 key={keyIdx++} className="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">
-            {line.replace('#### ', '')}
+            {renderInlineFormatting(line.replace('#### ', ''))}
           </h3>
         );
       } else if (line.startsWith('---')) {
         elements.push(
           <hr key={keyIdx++} className="my-8 border-slate-200 dark:border-slate-800" />
         );
-      } else if (line.startsWith('1. ') || line.startsWith('2. ') || line.startsWith('3. ') || line.startsWith('4. ') || line.startsWith('5. ')) {
+      } else if (/^\d+\.\s/.test(line)) {
+        const numMatch = line.match(/^(\d+\.)\s*(.*)$/);
         elements.push(
           <div key={keyIdx++} className="flex items-start gap-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 my-2">
-            <span className="font-bold text-indigo-600 dark:text-indigo-400 shrink-0">{line.substring(0, 3)}</span>
-            <div>{renderInlineFormatting(line.substring(3))}</div>
+            <span className="font-bold text-indigo-600 dark:text-indigo-400 shrink-0">{numMatch ? numMatch[1] : ''}</span>
+            <div>{renderInlineFormatting(numMatch ? numMatch[2] : line)}</div>
           </div>
         );
       } else if (line.startsWith('- ')) {
@@ -164,15 +165,18 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ post: propPost, slug
   };
 
   const processBoldAndCode = (str: string): React.ReactNode => {
-    // Quick handle for **bold** and `code`
-    const regex = /(\*\*.*?\*\*|`.*?`)/g;
+    // Quick handle for **bold**, `code`, and *italic*
+    const regex = /(\*\*.*?\*\*|`.*?`|\*.*?\*)/g;
     const pieces = str.split(regex);
     return pieces.map((piece, idx) => {
-      if (piece.startsWith('**') && piece.endsWith('**')) {
+      if (piece.length >= 4 && piece.startsWith('**') && piece.endsWith('**')) {
         return <strong key={idx} className="font-bold text-slate-900 dark:text-white">{piece.slice(2, -2)}</strong>;
       }
-      if (piece.startsWith('`') && piece.endsWith('`')) {
+      if (piece.length >= 2 && piece.startsWith('`') && piece.endsWith('`')) {
         return <code key={idx} className="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 rounded font-mono">{piece.slice(1, -1)}</code>;
+      }
+      if (piece.length >= 2 && piece.startsWith('*') && piece.endsWith('*')) {
+        return <em key={idx} className="italic text-slate-800 dark:text-slate-200">{piece.slice(1, -1)}</em>;
       }
       return piece;
     });
@@ -258,6 +262,27 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ post: propPost, slug
                   <span>{tool.label}</span>
                   <ArrowRight className="w-3 h-3 text-slate-400" />
                 </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* FAQs Section */}
+        {post.faqs && post.faqs.length > 0 && (
+          <div className="my-8 pt-8 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+              Frequently Asked Questions
+            </h3>
+            <div className="space-y-3">
+              {post.faqs.map((faq, idx) => (
+                <div key={idx} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1.5">
+                    {faq.question}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </div>
               ))}
             </div>
           </div>

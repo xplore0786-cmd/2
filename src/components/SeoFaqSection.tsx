@@ -33,9 +33,9 @@ const faqs: FaqItem[] = [
     tag: 'Security',
   },
   {
-    question: 'Can I compress multiple images simultaneously and download them in a ZIP?',
+    question: 'Can I compress multiple images simultaneously and download them all at once?',
     answer:
-      'Yes. You can drag and drop dozens of images simultaneously. The batch engine compresses them concurrently and provides a one-click "Download All as ZIP" button with custom output filenames.',
+      'Yes. You can drag and drop multiple images simultaneously. The batch engine compresses them concurrently and provides a one-click "Download All" button to save all converted images directly to your device without needing to extract a ZIP file.',
     tag: 'Batch',
   },
   {

@@ -23,12 +23,11 @@ interface GlobalControlsProps {
   onChangeSettings: (newSettings: ImageSettings) => void;
   onApplyToAll: () => void;
   onCompressAll: () => void;
-  onDownloadZip: () => void;
+  onDownloadAll: () => void;
   onClearAll: () => void;
   totalImages: number;
   completedImages: number;
   isCompressing: boolean;
-  zipProgress?: number | null;
 }
 
 export const GlobalControls: React.FC<GlobalControlsProps> = ({
@@ -36,12 +35,11 @@ export const GlobalControls: React.FC<GlobalControlsProps> = ({
   onChangeSettings,
   onApplyToAll,
   onCompressAll,
-  onDownloadZip,
+  onDownloadAll,
   onClearAll,
   totalImages,
   completedImages,
   isCompressing,
-  zipProgress,
 }) => {
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const { t } = useI18n();
@@ -106,17 +104,14 @@ export const GlobalControls: React.FC<GlobalControlsProps> = ({
 
           <button
             type="button"
-            id="btn-download-zip"
+            id="btn-download-all"
             disabled={completedImages === 0}
-            onClick={onDownloadZip}
+            onClick={onDownloadAll}
             className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 disabled:opacity-50 disabled:pointer-events-none text-white text-xs sm:text-sm font-semibold shadow-md shadow-emerald-600/20 transition-all cursor-pointer"
+            title="Download all converted images"
           >
             <Download className="w-4 h-4" />
-            <span>
-              {zipProgress !== null && zipProgress !== undefined
-                ? `${t('zippingProgress')} (${zipProgress}%)...`
-                : `${t('downloadZip')} (${completedImages})`}
-            </span>
+            <span>{t('downloadAll')} ({completedImages})</span>
           </button>
 
           <button

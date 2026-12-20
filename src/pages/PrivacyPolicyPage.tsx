@@ -52,7 +52,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
           </div>
           <h3 className="font-bold text-sm text-slate-900 dark:text-white">Local CPU & Canvas</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            All compression, resampling, format encoding, and ZIP packaging run natively in your browser.
+            All compression, resampling, format encoding, and image processing run natively in your browser.
           </p>
         </div>
 
@@ -85,7 +85,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
           <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
             <li>Your browser decodes the file using standard HTML5 Canvas and Web APIs directly in your local device memory.</li>
             <li>Compression quantization, color downsampling, and dimensions resizing are computed using your computer's local processor (CPU/GPU).</li>
-            <li>The generated output file and ZIP archives are constructed strictly in client memory using Web Workers and Blob URLs.</li>
+            <li>The generated output files are constructed strictly in client memory using local device APIs and Blob URLs.</li>
             <li>No network packets containing image bytes are dispatched across the internet.</li>
           </ul>
         </section>

@@ -47,7 +47,7 @@ export const SUBSCRIPTION_PLANS: PlanConfig[] = [
       'All 1-Month Pro features included',
       'Unlimited image resizing & compression',
       'Batch resize up to 100 images in parallel',
-      'Instant batch ZIP download export',
+      'Instant direct multi-image download',
       'Custom width, height & aspect ratio presets',
       'Priority browser worker execution'
     ]

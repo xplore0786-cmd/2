@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { 
   compressSingleImage, 
-  downloadAllAsZip, 
+  downloadAllImages, 
   getImageDimensions 
 } from '../lib/compressor';
 
@@ -40,7 +40,6 @@ export const PresetPage: React.FC<PresetPageProps> = ({
   const [selectedItemId, setSelectedItemId] = useState<string>(preset.items[0]?.id || 'default');
   const [items, setItems] = useState<ImageItem[]>([]);
   const [isCompressing, setIsCompressing] = useState<boolean>(false);
-  const [zipProgress, setZipProgress] = useState<number | null>(null);
 
   // Reset selected tab and image queue whenever navigating to a different preset page
   useEffect(() => {
@@ -244,11 +243,9 @@ export const PresetPage: React.FC<PresetPageProps> = ({
     setItems([]);
   };
 
-  const handleDownloadAllZip = async () => {
+  const handleDownloadAll = () => {
     if (items.length === 0) return;
-    setZipProgress(0);
-    await downloadAllAsZip(items, setZipProgress);
-    setTimeout(() => setZipProgress(null), 1500);
+    downloadAllImages(items);
   };
 
   const hubRoute =
@@ -428,12 +425,11 @@ export const PresetPage: React.FC<PresetPageProps> = ({
               onChangeSettings={setActiveSettings}
               onApplyToAll={handleApplySettingsToAll}
               onCompressAll={handleApplySettingsToAll}
-              onDownloadZip={handleDownloadAllZip}
+              onDownloadAll={handleDownloadAll}
               onClearAll={handleClearAll}
               totalImages={items.length}
               completedImages={completedCount}
               isCompressing={isCompressing}
-              zipProgress={zipProgress}
             />
 
             {/* List of processed images */}
@@ -443,10 +439,9 @@ export const PresetPage: React.FC<PresetPageProps> = ({
               onRecompress={handleRecompressItem}
               onRemove={handleRemoveItem}
               onPreview={(item) => onOpenModal && onOpenModal(item)}
-              onDownloadAllZip={handleDownloadAllZip}
+              onDownloadAll={handleDownloadAll}
               onClearAll={handleClearAll}
               isCompressing={isCompressing}
-              zipProgress={zipProgress}
             />
           </>
         )}

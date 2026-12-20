@@ -21,6 +21,7 @@ export interface SeoMetaProps {
   faqs?: FaqItem[];
   isArticle?: boolean;
   publishedDate?: string;
+  author?: string;
 }
 
 export function updatePageMeta({
@@ -34,6 +35,7 @@ export function updatePageMeta({
   faqs,
   isArticle = false,
   publishedDate,
+  author,
 }: SeoMetaProps) {
   if (typeof document === 'undefined') return;
 
@@ -145,7 +147,7 @@ export function updatePageMeta({
         'Target KB optimizer (20KB, 50KB, 100KB)',
         'Govt job photo & signature resizer (SSC, UPSC, IBPS)',
         'Passport and Visa photo formatting (35x45mm, 2x2 inch)',
-        'Batch processing with ZIP download'
+        'Batch processing with direct multi-image download'
       ]
     });
   }
@@ -184,14 +186,30 @@ export function updatePageMeta({
 
   // Article schema for blog posts
   if (isArticle) {
+    const fullImageUrl = ogImage.startsWith('http') 
+      ? ogImage 
+      : `${SITE_URL}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
     jsonLdGraph.push({
       '@type': 'Article',
       '@id': `${canonicalUrl}#article`,
       'headline': title,
       'description': description,
+      'image': [fullImageUrl],
       'datePublished': publishedDate || new Date().toISOString(),
+      'dateModified': publishedDate || new Date().toISOString(),
+      'author': {
+        '@type': 'Organization',
+        'name': author || 'FreeImageResize Editorial Team',
+        'url': `${SITE_URL}/about`
+      },
       'publisher': {
-        '@id': `${SITE_URL}/#organization`
+        '@type': 'Organization',
+        'name': SITE_NAME,
+        'url': `${SITE_URL}/`,
+        'logo': {
+          '@type': 'ImageObject',
+          'url': `${SITE_URL}/og-default.png`
+        }
       },
       'mainEntityOfPage': {
         '@type': 'WebPage',

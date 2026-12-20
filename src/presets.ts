@@ -1370,12 +1370,12 @@ Use the tabs above to resize your Voter ID passport photo (Standard 3.5x4.5 cm o
       'Upload one or multiple photos.',
       'Target 500 KB is auto-selected.',
       'Check preview and savings breakdown.',
-      'Download individual files or grab all as a ZIP.'
+      'Download individual files or grab all with one click.'
     ],
     faqs: [
       {
         question: 'Can I compress multiple images to 500KB at once?',
-        answer: 'Yes! You can select multiple images and download them all together in a single ZIP file.'
+        answer: 'Yes! You can select multiple images and download them all directly with one click.'
       }
     ],
     related: ['resize-image-to-200kb', 'resize-image-to-1mb', 'compress-image-for-email'],
@@ -1987,7 +1987,7 @@ Use the tabs above to resize your Voter ID passport photo (Standard 3.5x4.5 cm o
       'Upload one or more .webp files.',
       'Output format JPG is automatically selected.',
       'Adjust quality slider if desired.',
-      'Download converted JPG files individually or as a ZIP archive.'
+      'Download converted JPG files individually or all at once.'
     ],
     faqs: [
       {
@@ -2158,7 +2158,7 @@ Use the tabs above to resize your Voter ID passport photo (Standard 3.5x4.5 cm o
       'Upload photos you want to email.',
       'The tool compresses each photo under 500 KB.',
       'Check that text and faces remain sharp.',
-      'Download all as a single ZIP archive to attach effortlessly.'
+      'Download all images with one click to attach effortlessly.'
     ],
     faqs: [
       {

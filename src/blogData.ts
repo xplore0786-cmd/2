@@ -10,6 +10,7 @@ export interface BlogPost {
   excerpt: string;
   content: string; // Markdown or rich HTML-like formatted content
   relatedTools: { label: string; url: string }[];
+  faqs?: { question: string; answer: string }[];
 }
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -76,7 +77,25 @@ Before submitting your application on the SSC portal, verify the file properties
 - Check clarity: zoom in to 100% and ensure the eyes are clear and ink lines are continuous without pixel breaks.
 
 By preparing your files with our 100% private in-browser tool, you protect your personal identity while guaranteeing full compliance with official SSC notifications.
-`
+`,
+    faqs: [
+      {
+        question: 'What are the exact photo size and dimension requirements for SSC exams?',
+        answer: 'The photograph must be strictly between 20 KB and 50 KB in JPG/JPEG format with dimensions of 3.5 cm x 4.5 cm (around 413 x 531 pixels at 300 DPI) against a plain light or white background.'
+      },
+      {
+        question: 'What are the signature size requirements for SSC CGL, CHSL, and MTS?',
+        answer: 'The signature must be between 10 KB and 20 KB in JPG/JPEG format, approximately 4.0 cm x 2.0 cm, signed on unruled blank white paper with black or dark blue ink.'
+      },
+      {
+        question: 'Can I wear spectacles or caps in the SSC application photograph?',
+        answer: 'No. Caps, hats, dark glasses, and reflective spectacles are strictly forbidden. Both eyes, ears, and full facial structure must be distinctly visible.'
+      },
+      {
+        question: 'Why was my SSC online application rejected during scrutiny?',
+        answer: 'Common reasons include blurred photos, incorrect file sizes outside 20-50 KB, signing in capital block letters, dark/colored backgrounds, or uploading signatures outside the 10-20 KB range.'
+      }
+    ]
   },
   {
     slug: 'govt-job-photo-upload-error-fixes',
@@ -150,7 +169,25 @@ During the final 48 hours before an application deadline, server traffic increas
 Compress your files to the lower half of the acceptable bracket (for instance, 25 KB if the allowed range is 20 KB to 50 KB). A smaller file transfers in a fraction of a second, significantly reducing the probability of socket timeouts during peak hours.
 
 By systematically addressing format, dimensions, and file weight, you can eliminate upload errors and submit your forms smoothly.
-`
+`,
+    faqs: [
+      {
+        question: 'Why does the recruitment portal say file size exceeded even though my photo is under 50KB on my PC?',
+        answer: 'Operating systems often show file sizes rounded down (e.g. 50.4 KB displayed as 50 KB in file explorer), but recruitment portals check exact byte limits (51,200 bytes max for 50 KB). If your photo is 50,500 bytes, the server rejects it. Target 45 KB with our compressor to stay safely under the ceiling.'
+      },
+      {
+        question: 'Can I simply rename a .png or .webp file to .jpg to bypass portal checks?',
+        answer: 'No. Renaming the extension does not alter the underlying binary encoding. Server-side validation reads the file signature (MIME magic bytes) and will reject the upload. Use our free PNG/WebP to JPG converter to transcode the image properly.'
+      },
+      {
+        question: 'What is the best pixel resolution for SSC and UPSC photo uploads?',
+        answer: 'For SSC, 3.5 cm x 4.5 cm corresponds to 413 x 531 pixels at 300 DPI (minimum 138 x 177 pixels). For UPSC, 350 x 350 to 1000 x 1000 pixels is standard. Use our dedicated portal presets for one-click compliant dimensions.'
+      },
+      {
+        question: 'How do I avoid gateway timeout errors on the last day of form submission?',
+        answer: 'Compress your photo and signature to the lower end of the permitted range (e.g., 25 KB for photos, 12 KB for signatures). Smaller payloads upload in milliseconds even over congested mobile networks.'
+      }
+    ]
   },
   {
     slug: 'how-to-scan-resize-signature-to-20kb',
@@ -217,7 +254,21 @@ Instead of downloading ad-supported scanner apps that watermark your images or u
 - **File Format**: Confirm the extension is \`.jpg\` or \`.jpeg\`.
 
 Following these three simple steps ensures your signature will pass automated portal checks on the very first try.
-`
+`,
+    faqs: [
+      {
+        question: 'How do I reduce my signature size below 20KB on mobile?',
+        answer: 'Take a well-lit photo under natural daylight without shadows, then use our free in-browser signature resizer. It crops borders and compresses the file to strictly between 10KB and 20KB with a clean white background.'
+      },
+      {
+        question: 'Why is a signature signed in capital letters rejected by exam portals?',
+        answer: 'Statutory exam bodies like SSC, IBPS, and UPSC require a natural running cursive signature. Full capital letters do not constitute a legal individual signature and lead to form disqualification.'
+      },
+      {
+        question: 'What pen and paper are best for scanning a signature?',
+        answer: 'Sign with a dark black or dark blue ballpoint or gel pen (0.7mm to 1.0mm) on unruled clean white printing paper for crisp contrast and clear stroke scanning.'
+      }
+    ]
   },
   {
     slug: 'indian-passport-photo-specifications-guide',
@@ -284,7 +335,25 @@ Whether you are applying for a new passport, renewing an expired booklet, or upl
 2. Have a family member hold the camera at your eye level in bright, diffused daylight.
 3. Upload your photo to our [Indian Passport Photo Resizer](/indian-passport-photo-resize).
 4. The tool automatically sets the 35:45 ratio, positions the facial guides, sets resolution to 300 DPI (413x531 px), and balances the file weight for Passport Seva upload or local 4x6 photo print sheets.
-`
+`,
+    faqs: [
+      {
+        question: 'What are the exact dimensions for an Indian passport photo?',
+        answer: 'The official dimension is 35 mm x 45 mm (3.5 cm x 4.5 cm). In digital pixels at 300 DPI print quality, this corresponds to exactly 413 pixels wide by 531 pixels tall.'
+      },
+      {
+        question: 'What background color is mandatory for Passport Seva Kendra photos?',
+        answer: 'A plain white or light off-white background with zero shadows, patterns, or gradients is mandatory.'
+      },
+      {
+        question: 'What percentage of the passport photo frame must the face occupy?',
+        answer: 'Under ICAO Doc 9303 standards, the applicant face (measured from the tip of the chin to the top of the hair) must cover between 70% and 80% of the vertical frame.'
+      },
+      {
+        question: 'Are selfies acceptable for Passport Seva or VFS Global uploads?',
+        answer: 'No. Casual selfies distort facial proportion due to wide-angle lenses and close proximity. Have someone take a straight eye-level portrait at 4 feet distance against a plain wall.'
+      }
+    ]
   },
   {
     slug: 'how-to-reduce-image-size-without-losing-quality',
@@ -352,7 +421,21 @@ Compression formats like JPEG take advantage of this via **chroma subsampling**.
 - **Use PNG** strictly for screenshots, line art, diagrams, and images requiring transparent backgrounds. Never use PNG for photographs, as lossless photo storage generates massive file sizes.
 
 Use our in-browser [Image Size Reducer](/image-size-reducer) to apply these optimizations automatically on your device.
-`
+`,
+    faqs: [
+      {
+        question: 'How does client-side compression reduce image size without losing quality?',
+        answer: 'By stripping unused camera EXIF metadata, scaling dimensions to actual display limits, and applying intelligent chroma subsampling, file size can be reduced by 80% to 90% while keeping sharpness intact.'
+      },
+      {
+        question: 'Does compressing photos on FreeImageResize upload my files anywhere?',
+        answer: 'No. All image resizing and compression executes 100% inside your device browser using HTML5 Canvas. Your files are never sent to external servers or stored in any cloud.'
+      },
+      {
+        question: 'What is the difference between resizing and compressing an image?',
+        answer: 'Resizing changes the pixel width and height (dimensions), whereas compressing reduces the storage weight (kilobytes) by optimizing color data and discarding redundant metadata.'
+      }
+    ]
   },
   {
     slug: 'jpg-vs-png-vs-webp-guide',
@@ -438,7 +521,21 @@ Developed by Google, WebP provides cutting-edge compression algorithms that comb
 - For **exams, jobs, and passports**: Always convert to **JPG**.
 - For **logos and transparent graphics**: Use **PNG**.
 - For **faster websites and mobile apps**: Use **WebP**.
-`
+`,
+    faqs: [
+      {
+        question: 'Which format is best for government job portals: JPG, PNG, or WebP?',
+        answer: 'JPG (or JPEG) is universally required by nearly all government portals in India and globally. PNG and WebP files are usually blocked by portal upload scripts.'
+      },
+      {
+        question: 'Why is WebP smaller in file size than JPG?',
+        answer: 'WebP uses modern predictive spatial coding developed by Google, allowing it to compress images 25% to 35% smaller than standard JPEG at equivalent visual quality.'
+      },
+      {
+        question: 'How do I convert a PNG or WebP file to JPG for form submission?',
+        answer: 'Use our free PNG to JPG or WebP to JPG converter. It re-encodes the image buffer into standard JPEG format with proper MIME headers in under a second.'
+      }
+    ]
   }
 ];
 

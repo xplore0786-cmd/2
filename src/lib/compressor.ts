@@ -492,18 +492,13 @@ export async function compressSingleImage(
   };
 }
 
-export async function downloadAllAsZip(
-  items: ImageItem[],
-  onProgress?: (percent: number) => void
-): Promise<void> {
+/**
+ * Downloads all completed images directly one by one without creating a ZIP archive.
+ */
+export function downloadAllImages(items: ImageItem[]): void {
   const completedItems = items.filter((item) => item.status === 'done' && item.compressedBlob);
-
   if (completedItems.length === 0) return;
 
-  const JSZip = (await import('jszip')).default;
-  const zip = new JSZip();
-
-  const total = completedItems.length;
   completedItems.forEach((item, index) => {
     const mime = item.compressedType || getMimeType(item.settings.format, item.originalType);
     const filename = generateOutputFilename(
@@ -512,24 +507,9 @@ export async function downloadAllAsZip(
       item.settings.filenameSuffix, 
       item.settings.presetSlug
     );
-    zip.file(filename, item.compressedBlob!);
-    if (onProgress) {
-      onProgress(Math.round(((index + 1) / total) * 50));
-    }
+    // Stagger downloads by 200ms so modern browsers trigger each download cleanly
+    setTimeout(() => {
+      downloadBlob(item.compressedBlob!, filename);
+    }, index * 200);
   });
-
-  const content = await zip.generateAsync({ type: 'blob' }, (metadata) => {
-    if (onProgress) {
-      onProgress(50 + Math.round(metadata.percent * 0.5));
-    }
-  });
-
-  const downloadUrl = URL.createObjectURL(content);
-  const link = document.createElement('a');
-  link.href = downloadUrl;
-  link.download = `resized-photos-${Date.now()}.zip`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(downloadUrl);
 }

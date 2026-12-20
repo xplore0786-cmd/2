@@ -64,8 +64,8 @@ export const translations = {
     settingsDesc: 'Set dimensions, exact target KB, or quality level for all photos at once.',
     recompressAll: 'Re-Apply to All',
     compressingStatus: 'Compressing...',
-    downloadZip: 'Download All (ZIP)',
-    zippingProgress: 'Creating ZIP...',
+    downloadAll: 'Download All',
+    downloadSingle: 'Download',
     clearAll: 'Clear All',
     compressionMode: 'Optimization Mode',
     targetMode: 'Target KB',
@@ -101,8 +101,8 @@ export const translations = {
     feature2Desc: 'Need strictly under 50KB or 20KB for SSC, UPSC, IBPS, or State PSC? Our smart binary-search compression hits your exact target size without guesswork.',
     feature3Title: 'Govt Form & Passport Ready',
     feature3Desc: 'Pre-configured dimensions in pixels and physical mm/cm for Indian passport photos (35x45 mm), signatures, thumb impressions, and admit cards.',
-    feature4Title: 'Batch ZIP Download',
-    feature4Desc: 'Resize multiple photos, signatures, and certificates in parallel and download everything together in one neat ZIP file with a single click.',
+    feature4Title: 'Instant Direct Download',
+    feature4Desc: 'Download your resized photos, signatures, and certificates directly to your device with one click—no ZIP archive or extraction needed.',
 
     // Trust badge
     trustNotice: 'Always confirm the size requirements in the official exam notification before submitting your form.',
@@ -157,8 +157,8 @@ export const translations = {
     settingsDesc: 'Photo ki dimensions, exact KB size ya quality apne hisab se set karein.',
     recompressAll: 'Sabhi par Apply Karein',
     compressingStatus: 'Compress ho raha hai...',
-    downloadZip: 'Sabhi Download Karein (ZIP)',
-    zippingProgress: 'ZIP ban rahi hai...',
+    downloadAll: 'Sabhi Download Karein',
+    downloadSingle: 'Download',
     clearAll: 'Clear Karein',
     compressionMode: 'Optimization Mode',
     targetMode: 'Target KB',
@@ -194,8 +194,8 @@ export const translations = {
     feature2Desc: 'SSC, UPSC, IBPS ya State PSC ke liye strictly 20KB ya 50KB chahiye? Hamara smart algorithm exact size par photo compress karta hai.',
     feature3Title: 'Govt Form & Passport Ready',
     feature3Desc: 'Indian passport (35x45 mm), signature aur thumb impression ke official sizes pehle se set hain taaki form reject na ho.',
-    feature4Title: 'Batch ZIP Download',
-    feature4Desc: 'Ek sath multiple photos aur documents ko resize karein aur 1 click me ZIP file me download karein.',
+    feature4Title: 'Direct Image Download',
+    feature4Desc: 'Apni resized photos aur signatures ko bina kisi ZIP ke directly 1 click me apne device me download karein.',
 
     // Trust badge
     trustNotice: 'Form bharne se pehle hamesha official notification me di gayi photo size zaroor check karein.',

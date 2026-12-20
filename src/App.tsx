@@ -31,7 +31,7 @@ import { getPresetBySlug } from './presets';
 import { useI18n } from './lib/i18n';
 import { 
   compressSingleImage, 
-  downloadAllAsZip, 
+  downloadAllImages, 
   getImageDimensions 
 } from './lib/compressor';
 
@@ -73,7 +73,6 @@ export default function App() {
   const [items, setItems] = useState<ImageItem[]>([]);
   const [globalSettings, setGlobalSettings] = useState<ImageSettings>(DEFAULT_SETTINGS);
   const [isCompressing, setIsCompressing] = useState<boolean>(false);
-  const [zipProgress, setZipProgress] = useState<number | null>(null);
   const [modalItem, setModalItem] = useState<ImageItem | null>(null);
 
   // Sync theme with HTML document class
@@ -101,12 +100,13 @@ export default function App() {
 
   const handleNavigate = useCallback((route: string) => {
     const cleanRoute = route.replace(/^\/+|\/+$/g, '');
-    const newPath = cleanRoute ? `/${cleanRoute}` : '/';
+    const isHome = cleanRoute === '' || cleanRoute === 'home';
+    const newPath = isHome ? '/' : `/${cleanRoute}`;
     
     if (window.location.pathname !== newPath) {
       window.history.pushState(null, '', newPath);
     }
-    setCurrentRoute(cleanRoute || 'home');
+    setCurrentRoute(isHome ? 'home' : cleanRoute);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -150,13 +150,16 @@ export default function App() {
             title: `${post.metaTitle} – ${SITE_NAME}`,
             description: post.metaDescription,
             path: clean,
+            ogType: 'article',
             isArticle: true,
+            author: post.author,
             publishedDate: post.publishedDate,
             breadcrumbs: [
               { name: 'Home', url: '/' },
               { name: 'Blog', url: '/blog' },
               { name: post.title, url: `/blog/${post.slug}` }
             ],
+            faqs: post.faqs,
           });
         }
       });
@@ -492,11 +495,9 @@ export default function App() {
     setItems([]);
   };
 
-  const handleDownloadAllZip = async () => {
+  const handleDownloadAll = () => {
     if (items.length === 0) return;
-    setZipProgress(0);
-    await downloadAllAsZip(items, setZipProgress);
-    setTimeout(() => setZipProgress(null), 1500);
+    downloadAllImages(items);
   };
 
   // Route renderer
@@ -519,7 +520,7 @@ export default function App() {
     // 2. Individual Blog post
     if (clean.startsWith('blog/')) {
       const blogSlug = clean.replace('blog/', '');
-      return <BlogPostPage slug={blogSlug} onNavigate={handleNavigate} />;
+      return <BlogPostPage key={clean} slug={blogSlug} onNavigate={handleNavigate} />;
     }
 
     // 3. Static & Hub pages
@@ -538,11 +539,10 @@ export default function App() {
             onPreviewItem={(item) => setModalItem(item)}
             onApplySettingsToAll={handleApplySettingsToAll}
             onCompressAll={handleApplySettingsToAll}
-            onDownloadAllZip={handleDownloadAllZip}
+            onDownloadAll={handleDownloadAll}
             onClearAll={handleClearAll}
             onNavigate={handleNavigate}
             isCompressing={isCompressing}
-            zipProgress={zipProgress}
           />
         );
 
@@ -595,11 +595,10 @@ export default function App() {
             onPreviewItem={(item) => setModalItem(item)}
             onApplySettingsToAll={handleApplySettingsToAll}
             onCompressAll={handleApplySettingsToAll}
-            onDownloadAllZip={handleDownloadAllZip}
+            onDownloadAll={handleDownloadAll}
             onClearAll={handleClearAll}
             onNavigate={handleNavigate}
             isCompressing={isCompressing}
-            zipProgress={zipProgress}
           />
         );
 
@@ -616,11 +615,10 @@ export default function App() {
             onPreviewItem={(item) => setModalItem(item)}
             onApplySettingsToAll={handleApplySettingsToAll}
             onCompressAll={handleApplySettingsToAll}
-            onDownloadAllZip={handleDownloadAllZip}
+            onDownloadAll={handleDownloadAll}
             onClearAll={handleClearAll}
             onNavigate={handleNavigate}
             isCompressing={isCompressing}
-            zipProgress={zipProgress}
           />
         );
 
@@ -637,11 +635,10 @@ export default function App() {
             onPreviewItem={(item) => setModalItem(item)}
             onApplySettingsToAll={handleApplySettingsToAll}
             onCompressAll={handleApplySettingsToAll}
-            onDownloadAllZip={handleDownloadAllZip}
+            onDownloadAll={handleDownloadAll}
             onClearAll={handleClearAll}
             onNavigate={handleNavigate}
             isCompressing={isCompressing}
-            zipProgress={zipProgress}
           />
         );
 
@@ -658,11 +655,10 @@ export default function App() {
             onPreviewItem={(item) => setModalItem(item)}
             onApplySettingsToAll={handleApplySettingsToAll}
             onCompressAll={handleApplySettingsToAll}
-            onDownloadAllZip={handleDownloadAllZip}
+            onDownloadAll={handleDownloadAll}
             onClearAll={handleClearAll}
             onNavigate={handleNavigate}
             isCompressing={isCompressing}
-            zipProgress={zipProgress}
           />
         );
 

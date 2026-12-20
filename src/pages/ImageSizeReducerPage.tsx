@@ -17,11 +17,10 @@ interface ImageSizeReducerPageProps {
   onPreviewItem: (item: ImageItem) => void;
   onApplySettingsToAll: () => void;
   onCompressAll: () => void;
-  onDownloadAllZip: () => void;
+  onDownloadAll: () => void;
   onClearAll: () => void;
   onNavigate: (route: PageRoute) => void;
   isCompressing: boolean;
-  zipProgress?: number | null;
 }
 
 export const ImageSizeReducerPage: React.FC<ImageSizeReducerPageProps> = ({
@@ -35,11 +34,10 @@ export const ImageSizeReducerPage: React.FC<ImageSizeReducerPageProps> = ({
   onPreviewItem,
   onApplySettingsToAll,
   onCompressAll,
-  onDownloadAllZip,
+  onDownloadAll,
   onClearAll,
   onNavigate,
   isCompressing,
-  zipProgress,
 }) => {
   // Set default preset to target KB mode if not set
   useEffect(() => {
@@ -108,12 +106,11 @@ export const ImageSizeReducerPage: React.FC<ImageSizeReducerPageProps> = ({
             onChangeSettings={onChangeSettings}
             onApplyToAll={onApplySettingsToAll}
             onCompressAll={onCompressAll}
-            onDownloadZip={onDownloadAllZip}
+            onDownloadAll={onDownloadAll}
             onClearAll={onClearAll}
             totalImages={items.length}
             completedImages={completedCount}
             isCompressing={isCompressing}
-            zipProgress={zipProgress}
           />
         )}
 
@@ -124,10 +121,9 @@ export const ImageSizeReducerPage: React.FC<ImageSizeReducerPageProps> = ({
             onRecompress={onRecompressItem}
             onRemove={onRemoveItem}
             onPreview={onPreviewItem}
-            onDownloadAllZip={onDownloadAllZip}
+            onDownloadAll={onDownloadAll}
             onClearAll={onClearAll}
             isCompressing={isCompressing}
-            zipProgress={zipProgress}
           />
         )}
       </section>

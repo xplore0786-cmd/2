@@ -18,11 +18,10 @@ interface JpgCompressorPageProps {
   onPreviewItem: (item: ImageItem) => void;
   onApplySettingsToAll: () => void;
   onCompressAll: () => void;
-  onDownloadAllZip: () => void;
+  onDownloadAll: () => void;
   onClearAll: () => void;
   onNavigate: (route: PageRoute) => void;
   isCompressing: boolean;
-  zipProgress?: number | null;
 }
 
 export const JpgCompressorPage: React.FC<JpgCompressorPageProps> = ({
@@ -36,11 +35,10 @@ export const JpgCompressorPage: React.FC<JpgCompressorPageProps> = ({
   onPreviewItem,
   onApplySettingsToAll,
   onCompressAll,
-  onDownloadAllZip,
+  onDownloadAll,
   onClearAll,
   onNavigate,
   isCompressing,
-  zipProgress,
 }) => {
   // Pre-configure JPG format
   useEffect(() => {
@@ -87,12 +85,11 @@ export const JpgCompressorPage: React.FC<JpgCompressorPageProps> = ({
             onChangeSettings={onChangeSettings}
             onApplyToAll={onApplySettingsToAll}
             onCompressAll={onCompressAll}
-            onDownloadZip={onDownloadAllZip}
+            onDownloadAll={onDownloadAll}
             onClearAll={onClearAll}
             totalImages={items.length}
             completedImages={completedCount}
             isCompressing={isCompressing}
-            zipProgress={zipProgress}
           />
         )}
 
@@ -103,10 +100,9 @@ export const JpgCompressorPage: React.FC<JpgCompressorPageProps> = ({
             onRecompress={onRecompressItem}
             onRemove={onRemoveItem}
             onPreview={onPreviewItem}
-            onDownloadAllZip={onDownloadAllZip}
+            onDownloadAll={onDownloadAll}
             onClearAll={onClearAll}
             isCompressing={isCompressing}
-            zipProgress={zipProgress}
           />
         )}
       </section>

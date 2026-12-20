@@ -31,6 +31,7 @@ interface RouteInfo {
   author?: string;
   readTime?: string;
   relatedTools?: { label: string; url: string }[];
+  postTitle?: string;
 }
 
 // 1. Gather all routes
@@ -221,7 +222,7 @@ routes.push({
   title: `Privacy Policy – ${SITE_NAME}`,
   h1: 'Privacy Policy & Zero Server Architecture',
   description: 'Zero server uploads. 100% client-side privacy architecture. Learn how all image compression executes in your local browser.',
-  intro: 'Zero Server Uploads. All compression, resampling, format encoding, and ZIP packaging run natively in your browser.',
+  intro: 'Zero Server Uploads. All compression, resampling, format encoding, and image processing run natively in your browser.',
   verified: true,
   lastmod: '2026-10-05',
 });
@@ -286,12 +287,14 @@ for (const post of BLOG_POSTS) {
     route: `blog/${post.slug}`,
     title: `${post.metaTitle} – ${SITE_NAME}`,
     h1: post.h1,
+    postTitle: post.title,
     description: post.metaDescription,
     intro: post.excerpt,
     articleContent: post.content,
     author: post.author,
     readTime: post.readTime,
     relatedTools: post.relatedTools,
+    faqs: post.faqs,
     verified: true,
     isArticle: true,
     publishedDate: post.publishedDate,
@@ -475,7 +478,7 @@ function prerenderRoute(templateHtml: string, routeInfo: RouteInfo): string {
         'Target KB optimizer (20KB, 50KB, 100KB)',
         'Govt job photo & signature resizer (SSC, UPSC, IBPS, Railways)',
         'Passport and Visa photo formatting (35x45mm, 2x2 inch)',
-        'Batch processing with ZIP download'
+        'Batch multi-image processing with direct 1-click download'
       ]
     });
   }
@@ -517,7 +520,7 @@ function prerenderRoute(templateHtml: string, routeInfo: RouteInfo): string {
     breadcrumbElements.push({
       '@type': 'ListItem',
       'position': 3,
-      'name': routeInfo.h1,
+      'name': routeInfo.postTitle || routeInfo.title,
       'item': canonicalUrl
     });
   } else {
@@ -559,8 +562,23 @@ function prerenderRoute(templateHtml: string, routeInfo: RouteInfo): string {
       '@id': `${canonicalUrl}#article`,
       'headline': routeInfo.title,
       'description': routeInfo.description,
+      'image': [`${SITE_URL}/og-default.png`],
       'datePublished': routeInfo.publishedDate,
-      'publisher': { '@id': `${SITE_URL}/#organization` },
+      'dateModified': routeInfo.lastmod || routeInfo.publishedDate,
+      'author': {
+        '@type': 'Organization',
+        'name': routeInfo.author || 'FreeImageResize Editorial Team',
+        'url': `${SITE_URL}/about`
+      },
+      'publisher': {
+        '@type': 'Organization',
+        'name': SITE_NAME,
+        'url': `${SITE_URL}/`,
+        'logo': {
+          '@type': 'ImageObject',
+          'url': `${SITE_URL}/og-default.png`
+        }
+      },
       'mainEntityOfPage': { '@type': 'WebPage', '@id': canonicalUrl }
     });
   }
@@ -594,7 +612,7 @@ function prerenderRoute(templateHtml: string, routeInfo: RouteInfo): string {
         <a href="/" style="color:#64748b;text-decoration:none;">Home</a>
         ${routeInfo.categoryHubUrl ? ` &gt; <a href="${routeInfo.categoryHubUrl.replace(SITE_URL, '')}" style="color:#64748b;text-decoration:none;">${routeInfo.categoryLabel}</a>` : ''}
         ${routeInfo.isArticle ? ` &gt; <a href="/blog" style="color:#64748b;text-decoration:none;">Blog</a>` : ''}
-        &gt; <span style="color:#0f172a;font-weight:600;">${routeInfo.h1}</span>
+        &gt; <span style="color:#0f172a;font-weight:600;">${routeInfo.postTitle || routeInfo.h1}</span>
       </nav>
     `;
   }

@@ -231,7 +231,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
                 <td className="py-3.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">✓ Included</td>
               </tr>
               <tr>
-                <td className="py-3.5 px-4 font-semibold text-slate-800 dark:text-slate-200">Batch ZIP Archive Download</td>
+                <td className="py-3.5 px-4 font-semibold text-slate-800 dark:text-slate-200">Direct Multi-Image Download</td>
                 <td className="py-3.5 px-4 text-slate-600 dark:text-slate-400">Standard speed</td>
                 <td className="py-3.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">High-speed parallel stream</td>
               </tr>

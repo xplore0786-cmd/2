@@ -7,8 +7,7 @@ import {
   ArrowDownCircle, 
   Layers, 
   CheckCircle2,
-  TrendingDown,
-  FileArchive
+  TrendingDown
 } from 'lucide-react';
 import { ImageItem, ImageSettings } from '../types';
 import { ImageCard } from './ImageCard';
@@ -20,10 +19,9 @@ interface ImageListProps {
   onRecompress: (id: string) => void;
   onRemove: (id: string) => void;
   onPreview: (item: ImageItem) => void;
-  onDownloadAllZip: () => void;
+  onDownloadAll: () => void;
   onClearAll: () => void;
   isCompressing: boolean;
-  zipProgress?: number | null;
 }
 
 export const ImageList: React.FC<ImageListProps> = ({
@@ -32,10 +30,9 @@ export const ImageList: React.FC<ImageListProps> = ({
   onRecompress,
   onRemove,
   onPreview,
-  onDownloadAllZip,
+  onDownloadAll,
   onClearAll,
   isCompressing,
-  zipProgress,
 }) => {
   const [filter, setFilter] = useState<'all' | 'done' | 'processing'>('all');
 
@@ -100,23 +97,19 @@ export const ImageList: React.FC<ImageListProps> = ({
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              id="batch-download-zip-btn"
+              id="batch-download-all-btn"
               disabled={completedItems.length === 0}
-              onClick={onDownloadAllZip}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 disabled:opacity-50 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all"
+              onClick={onDownloadAll}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 disabled:opacity-50 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all cursor-pointer"
             >
-              <FileArchive className="w-4 h-4" />
-              <span>
-                {zipProgress !== null && zipProgress !== undefined
-                  ? `Archiving (${zipProgress}%)...`
-                  : `Download All as ZIP (${completedItems.length})`}
-              </span>
+              <Download className="w-4 h-4" />
+              <span>Download All Images ({completedItems.length})</span>
             </button>
 
             <button
               type="button"
               onClick={onClearAll}
-              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-slate-800/80 hover:bg-rose-900/40 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-slate-800/80 hover:bg-rose-900/40 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-semibold transition-colors cursor-pointer"
             >
               <Trash2 className="w-4 h-4" />
               <span>Clear All</span>
