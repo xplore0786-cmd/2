@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /pricing
 
 Sitemap: https://www.freeimageresize.online/sitemap.xml
+Host: https://www.freeimageresize.online

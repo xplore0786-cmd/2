@@ -27,7 +27,8 @@ const ImageSizeReducerPage = lazy(() => import('./pages/ImageSizeReducerPage').t
 const JpgCompressorPage = lazy(() => import('./pages/JpgCompressorPage').then(m => ({ default: m.JpgCompressorPage })));
 const PngCompressorPage = lazy(() => import('./pages/PngCompressorPage').then(m => ({ default: m.PngCompressorPage })));
 const WebpCompressorPage = lazy(() => import('./pages/WebpCompressorPage').then(m => ({ default: m.WebpCompressorPage })));
-import { getPresetBySlug } from './presets';
+import { getPresetBySlug, PRESETS } from './presets';
+import { BLOG_POSTS, getBlogPostBySlug as getBlogPost } from './blogData';
 import { useI18n } from './lib/i18n';
 import { 
   compressSingleImage, 
@@ -136,6 +137,9 @@ export default function App() {
           { name: preset.title, url: `/${preset.slug}` }
         ],
         faqs: preset.faqs,
+        isPreset: true,
+        steps: preset.steps,
+        featureList: preset.items.map(i => `${i.label} (${i.minKB ? `${i.minKB}-${i.maxKB}KB` : i.maxKB ? `Under ${i.maxKB}KB` : 'Standard'})`),
       });
       return;
     }
@@ -143,26 +147,24 @@ export default function App() {
     // Check if route is a blog post
     if (clean.startsWith('blog/')) {
       const blogSlug = clean.replace('blog/', '');
-      import('./blogData').then(({ getBlogPostBySlug }) => {
-        const post = getBlogPostBySlug(blogSlug);
-        if (post) {
-          updatePageMeta({
-            title: `${post.metaTitle} – ${SITE_NAME}`,
-            description: post.metaDescription,
-            path: clean,
-            ogType: 'article',
-            isArticle: true,
-            author: post.author,
-            publishedDate: post.publishedDate,
-            breadcrumbs: [
-              { name: 'Home', url: '/' },
-              { name: 'Blog', url: '/blog' },
-              { name: post.title, url: `/blog/${post.slug}` }
-            ],
-            faqs: post.faqs,
-          });
-        }
-      });
+      const post = getBlogPost(blogSlug);
+      if (post) {
+        updatePageMeta({
+          title: `${post.metaTitle} – ${SITE_NAME}`,
+          description: post.metaDescription,
+          path: clean,
+          ogType: 'article',
+          isArticle: true,
+          author: post.author,
+          publishedDate: post.publishedDate,
+          breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: 'Blog', url: '/blog' },
+            { name: post.title, url: `/blog/${post.slug}` }
+          ],
+          faqs: post.faqs,
+        });
+      }
       return;
     }
 
@@ -185,7 +187,8 @@ export default function App() {
           breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: 'Govt Jobs', url: '/govt-jobs' }
-          ]
+          ],
+          itemsList: PRESETS.filter(p => p.category === 'govt-jobs').map(p => ({ name: p.title, url: `/${p.slug}` })),
         });
         break;
 
@@ -197,7 +200,8 @@ export default function App() {
           breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: 'Passport Photo', url: '/passport-photo' }
-          ]
+          ],
+          itemsList: PRESETS.filter(p => p.category === 'passport-id').map(p => ({ name: p.title, url: `/${p.slug}` })),
         });
         break;
 
@@ -209,7 +213,8 @@ export default function App() {
           breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: 'Resize to KB', url: '/resize-by-size' }
-          ]
+          ],
+          itemsList: PRESETS.filter(p => p.category === 'resize-to-kb' || p.category === 'dimensions').map(p => ({ name: p.title, url: `/${p.slug}` })),
         });
         break;
 
@@ -221,7 +226,8 @@ export default function App() {
           breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: 'Social Media Sizes', url: '/social-media-sizes' }
-          ]
+          ],
+          itemsList: PRESETS.filter(p => p.category === 'social').map(p => ({ name: p.title, url: `/${p.slug}` })),
         });
         break;
 
@@ -233,7 +239,8 @@ export default function App() {
           breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: 'Blog', url: '/blog' }
-          ]
+          ],
+          itemsList: BLOG_POSTS.map(p => ({ name: p.title, url: `/blog/${p.slug}` })),
         });
         break;
 

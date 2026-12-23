@@ -22,6 +22,10 @@ export interface SeoMetaProps {
   isArticle?: boolean;
   publishedDate?: string;
   author?: string;
+  isPreset?: boolean;
+  steps?: string[];
+  featureList?: string[];
+  itemsList?: { name: string; url: string }[];
 }
 
 export function updatePageMeta({
@@ -36,6 +40,10 @@ export function updatePageMeta({
   isArticle = false,
   publishedDate,
   author,
+  isPreset = false,
+  steps,
+  featureList,
+  itemsList,
 }: SeoMetaProps) {
   if (typeof document === 'undefined') return;
 
@@ -89,10 +97,7 @@ export function updatePageMeta({
   if (noindex) {
     setMetaTag('name', 'robots', 'noindex, follow');
   } else {
-    const robotsEl = document.querySelector('meta[name="robots"]');
-    if (robotsEl) {
-      robotsEl.setAttribute('content', 'index, follow');
-    }
+    setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   }
 
   // 5. OpenGraph tags
@@ -102,12 +107,17 @@ export function updatePageMeta({
   setMetaTag('property', 'og:description', description);
   setMetaTag('property', 'og:site_name', SITE_NAME);
   setMetaTag('property', 'og:image', ogImage);
+  setMetaTag('property', 'og:image:width', '1200');
+  setMetaTag('property', 'og:image:height', '630');
+  setMetaTag('property', 'og:image:alt', `${title} – ${SITE_NAME}`);
+  setMetaTag('property', 'og:locale', 'en_US');
 
   // 6. Twitter tags
   setMetaTag('name', 'twitter:card', 'summary_large_image');
   setMetaTag('name', 'twitter:title', title);
   setMetaTag('name', 'twitter:description', description);
   setMetaTag('name', 'twitter:image', ogImage);
+  setMetaTag('name', 'twitter:creator', '@FreeImageResize');
 
   // 7. Dynamic JSON-LD Structured Data
   const jsonLdGraph: any[] = [
@@ -149,6 +159,63 @@ export function updatePageMeta({
         'Passport and Visa photo formatting (35x45mm, 2x2 inch)',
         'Batch processing with direct multi-image download'
       ]
+    });
+  }
+
+  // WebApplication schema on preset tool pages
+  if (isPreset) {
+    jsonLdGraph.push({
+      '@type': 'WebApplication',
+      '@id': `${canonicalUrl}#webapp`,
+      'name': title,
+      'url': canonicalUrl,
+      'description': description,
+      'applicationCategory': 'MultimediaApplication',
+      'operatingSystem': 'All',
+      'browserRequirements': 'Requires JavaScript. Requires HTML5 Canvas.',
+      'offers': {
+        '@type': 'Offer',
+        'price': '0',
+        'priceCurrency': 'USD'
+      },
+      'featureList': featureList || [
+        'Client-side in-browser image compression',
+        'Target KB optimizer',
+        'Govt job and identity photo formatting',
+        'Direct browser download with zero server uploads'
+      ]
+    });
+  }
+
+  // HowTo schema for step-by-step guides on preset pages
+  if (steps && steps.length > 0) {
+    jsonLdGraph.push({
+      '@type': 'HowTo',
+      '@id': `${canonicalUrl}#howto`,
+      'name': `How to resize photo and signature for ${title.split('–')[0].trim()}`,
+      'description': description,
+      'step': steps.map((step, idx) => ({
+        '@type': 'HowToStep',
+        'position': idx + 1,
+        'name': `Step ${idx + 1}`,
+        'text': step
+      }))
+    });
+  }
+
+  // ItemList schema on category hub pages
+  if (itemsList && itemsList.length > 0) {
+    jsonLdGraph.push({
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#itemlist`,
+      'name': title,
+      'description': description,
+      'itemListElement': itemsList.map((item, idx) => ({
+        '@type': 'ListItem',
+        'position': idx + 1,
+        'url': item.url.startsWith('http') ? item.url : `${SITE_URL}${item.url.startsWith('/') ? item.url : `/${item.url}`}`,
+        'name': item.name
+      }))
     });
   }
 

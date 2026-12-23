@@ -1,393 +1,718 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.freeimageresize.online/</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to KB, Photo &amp; Signature Resize for Govt Job Forms &amp; Passports – FreeImageResize.online</image:title>
+      <image:caption>Free online image resizer to reduce image to KB, crop and resize photos and signatures for govt job forms (SSC, UPSC, IBPS, Railways) and passport photos in your browser.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/govt-jobs</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Govt Job Photo &amp; Signature Resizers (SSC, UPSC, IBPS, Railways) – FreeImageResize.online</image:title>
+      <image:caption>Resize photo and signature for SSC, UPSC, Bank PO/Clerk, Railway RRB, and Police recruitment forms online. Free and client-side private.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/passport-photo</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Passport Photo, Voter ID (EPIC) &amp; ID Card Resizers (35x45mm, US Visa, PAN) – FreeImageResize.online</image:title>
+      <image:caption>Format passport, Voter ID (EPIC), and visa photos to official dimensions: 35x45 mm, 2x2 inch, 600x600 px, PAN card, and Aadhaar card. 100% free and in-browser.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-by-size</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image by KB Size &amp; Dimensions (10KB, 20KB, 50KB, 100KB, 1080x1080) – FreeImageResize.online</image:title>
+      <image:caption>Compress images to exact kilobyte limits (10KB to 1MB) or resize to custom dimensions, percentages, and centimeters at 300 DPI.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/social-media-sizes</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Social Media Image Resizer (Instagram, YouTube Thumbnail, WhatsApp DP) – FreeImageResize.online</image:title>
+      <image:caption>Resize images for Instagram posts (1080x1080) &amp; stories (1080x1920), YouTube thumbnails (1280x720 under 2MB), WhatsApp DP, Facebook cover, and LinkedIn banners.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/blog</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Image Resizing &amp; Exam Upload Guides – FreeImageResize.online</image:title>
+      <image:caption>Step-by-step guides on resizing photographs and signatures for SSC, UPSC, Bank, and Passport applications without rejection.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/about</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>About Us – FreeImageResize.online</image:title>
+      <image:caption>Learn about FreeImageResize: our mission to provide 100% free, private, client-side image compression for candidates and creators.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/disclaimer</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Official Disclaimer – FreeImageResize.online</image:title>
+      <image:caption>Not affiliated with any government body or exam authority. Always verify photo and signature requirements with official notifications.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/privacy-policy</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Privacy Policy – FreeImageResize.online</image:title>
+      <image:caption>Zero server uploads. 100% client-side privacy architecture. Learn how all image compression executes in your local browser.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/terms</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Terms of Service – FreeImageResize.online</image:title>
+      <image:caption>Terms of service and usage guidelines for FreeImageResize web application.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/contact</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Contact Us – FreeImageResize.online</image:title>
+      <image:caption>Get in touch with the FreeImageResize team for questions, feedback, or support.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/support</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Support FreeImageResize (UPI / Tip) – FreeImageResize.online</image:title>
+      <image:caption>Support our free, independent tool. Help keep image resizing unlimited and free for students and job applicants across India.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/ssc-photo-signature-resize</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>SSC Photo &amp; Signature Resizer Online (20KB - 50KB) – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize photograph (20KB - 50KB, 3.5x4.5 cm) and signature (10KB - 20KB) for SSC CGL, CHSL, MTS, and GD online application portals. Free &amp; 100% private in browser.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/upsc-photo-signature-resize</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>UPSC Photo and Signature Resizer (20KB to 300KB) Online – FreeImageResize.online</image:title>
+      <image:caption>Resize and format passport photo and signature for UPSC Civil Services IAS/IPS, NDA, and CDS online registration (upsconline.nic.in). Safe in-browser tool.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/ibps-photo-signature-thumb-declaration</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>IBPS Photo, Signature, Thumb &amp; Declaration Resizer – Online – FreeImageResize.online</image:title>
+      <image:caption>Resize all 4 IBPS application uploads: Photo (20-50KB), Signature (10-20KB), Left Thumb Impression (20-50KB), and Handwritten Declaration (50-100KB). Instant in-browser tool.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/sbi-po-clerk-photo-signature-resize</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>SBI PO &amp; Clerk Photo &amp; Signature Resizer (20KB - 50KB) – FreeImageResize.online</image:title>
+      <image:caption>Resize candidate photo (20-50KB), signature (10-20KB), left thumb impression, and hand written declaration for SBI PO, Clerk &amp; SO recruitment forms.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/rrb-railway-photo-signature-resize</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>RRB Photo &amp; Signature Resizer (30KB - 70KB) Online – FreeImageResize.online</image:title>
+      <image:caption>Resize photograph (30KB - 70KB, 35x45 mm) and signature (30KB - 70KB) for RRB NTPC, ALP, Technician, and Group D recruitment portals.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/neet-photo-signature-postcard-resize</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>NEET Photo &amp; Postcard Photo (4x6) Resizer Online (10KB - 200KB) – FreeImageResize.online</image:title>
+      <image:caption>Resize Passport Photo (10-200KB), Postcard Photo 4x6 inch (10-200KB), Signature (4-30KB), and Finger Impressions for NTA NEET online registration.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/up-police-photo-signature-resize</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>UP Police Photo (20-50KB) &amp; Signature (5-20KB) Resizer Online – FreeImageResize.online</image:title>
+      <image:caption>Resize photograph (20KB - 50KB, 35x45 mm) and signature (5KB - 20KB, 35x15 mm) for UP Police Bharti (UPPRPB) constable and sub-inspector exams.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/ctet-tet-photo-signature-resize</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>CTET Photo (10-100KB) &amp; Signature (3-30KB) Resizer Online – FreeImageResize.online</image:title>
+      <image:caption>Resize candidate photo (10KB - 100KB, 3.5x4.5 cm) and signature (3KB - 30KB, 3.5x1.5 cm) for CBSE CTET and State TET teacher eligibility tests.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/state-psc-photo-signature-resize</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>State PSC Photo &amp; Signature Resizer Online – BPSC, UPPSC, MPSC – FreeImageResize.online</image:title>
+      <image:caption>Resize photos (20KB - 50KB or 20KB - 100KB) and signatures for BPSC, UPPSC, MPSC, RPSC, TNPSC, and other State Public Service Commission portals.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/indian-passport-photo-resize</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Indian Passport Photo Size Resizer (35 x 45 mm) Online – FreeImageResize.online</image:title>
+      <image:caption>Crop and resize photo to official Indian Passport dimensions (35x45 mm, 413x531 px at 300 DPI) with white background. 100% free and in-browser.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/passport-seva-photo-signature-upload</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Passport Seva Photo &amp; Signature Resizer Online – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize photograph (20KB - 300KB) and signature for Passport Seva portal online registration and tatkaal application. Safe in-browser tool.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/us-visa-photo-resize</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>US Visa Photo Resizer Online (2x2 inch / 600x600 px) – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize and crop photo for US Visa (DS-160) and Diversity Visa lottery. Exact 2x2 inch (600x600 pixels) square with white background under 240KB.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/schengen-visa-photo-resize</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Schengen Visa Photo Size Resizer (35x45 mm) Online – Free – FreeImageResize.online</image:title>
+      <image:caption>Crop and resize photo for European Schengen Visa (France, Germany, Switzerland, Italy, etc.) to 35x45 mm with 70-80% face coverage and light grey/white background.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/uk-visa-photo-resize</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>UK Visa Photo Resizer Online (35x45 mm) – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize digital photo for UK Visas and Immigration (UKVI) online application (minimum 600x750 px, under 10MB) or print (35x45 mm). Fast &amp; free.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/aadhaar-card-photo-resize</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Aadhaar Card Photo &amp; Document Resizer Online – UIDAI Portal – FreeImageResize.online</image:title>
+      <image:caption>Resize photo and identity/address proof documents for UIDAI Aadhaar self-service update portal (myAadhaar). Compress to under 2MB or exact dimensions.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/pan-card-photo-signature-resize</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>PAN Card Photo &amp; Signature Resizer Online (NSDL / UTIITSL) – FreeImageResize.online</image:title>
+      <image:caption>Resize photo (200x200 px, under 50KB) and signature (400x200 px, under 50KB) for NSDL (Protean) and UTIITSL online PAN card application forms.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/voter-id-epic-photo-resize</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Voter ID (EPIC) Photo Resizer Online – ECI Form 6 &amp; 8 Photo Size – FreeImageResize.online</image:title>
+      <image:caption>Free Voter ID (EPIC) photo resizer for ECI Voters Portal (voters.eci.gov.in) &amp; Voter Helpline App. Resize passport photo to 3.5x4.5 cm (413x531 px / 200x230 px), under 2MB or 20KB-200KB JPG for Form 6 &amp; Form 8.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/driving-licence-sarathi-photo-signature</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Driving Licence Photo &amp; Signature Resizer Online (Sarathi) – FreeImageResize.online</image:title>
+      <image:caption>Resize photo (10KB - 20KB, 420x525 px) and signature (10KB - 20KB, 256x64 px) for Learner Licence and Driving Licence on Sarathi Parivahan portal.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-signature-to-20kb</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Signature to 20KB Online (10KB - 20KB) – Free Tool – FreeImageResize.online</image:title>
+      <image:caption>Compress and resize scanned signature to 10KB - 20KB in JPG format with white background. Perfect for SSC, IBPS, UPSC, and State Govt forms.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-signature-to-50kb</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Signature to 50KB Online (20KB to 50KB) – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize signature to 20KB - 50KB for UPSC, NSDL PAN card, railway forms, and college admission portals. 100% private in-browser compression.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-to-10kb</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to 10KB Online – Free KB Reducer – FreeImageResize.online</image:title>
+      <image:caption>Compress and reduce image size to 10KB or under 10KB online. Perfect for online exam signatures and thumbnail uploads. Fast &amp; 100% in-browser.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-to-20kb</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to 20KB Online (10KB - 20KB) – Free Tool – FreeImageResize.online</image:title>
+      <image:caption>Compress photo or signature to exact 20KB (or 10KB - 20KB) online for government forms, job portals, and website uploads. 100% free &amp; client-side.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-to-50kb</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to 50KB Online (20KB to 50KB) – Free – FreeImageResize.online</image:title>
+      <image:caption>Compress and resize photograph to exact 50KB or 20KB - 50KB range for SSC, UPSC, Bank, and Railway exams. Fast, free, and in-browser.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-to-100kb</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to 100KB Online – Free KB Reducer Tool – FreeImageResize.online</image:title>
+      <image:caption>Compress JPG, PNG, and WebP images to under 100KB or 50KB - 100KB range without losing sharpness. Ideal for college portals, job forms, and email.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-to-200kb</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to 200KB Online – Free In-Browser Tool – FreeImageResize.online</image:title>
+      <image:caption>Compress image to under 200KB online. Perfect for NEET UG/PG uploads, UPSC Civil Services, and visa application portals. Free &amp; safe.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-to-500kb</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to 500KB Online – Free Photo Compressor – FreeImageResize.online</image:title>
+      <image:caption>Reduce image file size to under 500KB online. Fast compression for website banners, PDF attachments, and high-resolution certificates.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-to-1mb</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to 1MB Online (Under 1024 KB) – Free – FreeImageResize.online</image:title>
+      <image:caption>Compress large photos to under 1MB online without visible quality difference. Perfect for email attachments, web galleries, and upload portals.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-1080x1080</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to 1080x1080 Pixels Online – Free Square Resizer – FreeImageResize.online</image:title>
+      <image:caption>Crop and resize image to exact 1080x1080 px square for Instagram feed, WhatsApp DP, products, and profile photos. Free &amp; instant in browser.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-1920x1080</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to 1920x1080 Pixels Online – Full HD Resizer – FreeImageResize.online</image:title>
+      <image:caption>Resize image to exact 1920x1080 px (16:9 Full HD) for wallpapers, desktop screens, YouTube thumbnails, and slide presentations. 100% free.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-800x600</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to 800x600 Pixels Online – Free 4:3 Resizer – FreeImageResize.online</image:title>
+      <image:caption>Resize image to exact 800x600 px (4:3 ratio) online. Ideal for legacy web portals, document uploads, and CMS thumbnails.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-1280x720</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image to 1280x720 Pixels Online (720p HD) – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize photo or thumbnail to exact 1280x720 px (16:9 HD 720p). Perfect for YouTube thumbnails, blog headers, and zoom backgrounds.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-by-percentage</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image by Percentage Online – Free Scale Tool – FreeImageResize.online</image:title>
+      <image:caption>Scale down photo dimensions by percentage: 25%, 50%, 75% or custom percent. Retain perfect aspect ratio without calculating pixels manually.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/resize-image-in-cm-inches</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Resize Image in CM, MM &amp; Inches Online (300 DPI) – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize photos to exact physical print dimensions: 3.5x4.5 cm, 2x2 inch, 4x6 inch at 300 DPI. Calculate exact pixels from centimeters and inches.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/instagram-post-story-size-converter</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Instagram Post &amp; Story Resizer (1080x1080 / 1080x1920) – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize photos for Instagram square post (1080x1080), portrait post (1080x1350), and Story/Reel (1080x1920) without unwanted cropping.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/youtube-thumbnail-resizer-1280x720</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>YouTube Thumbnail Resizer (1280x720 under 2MB) – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize and compress custom YouTube video thumbnails to exact 1280x720 px (16:9) and under 2MB limit. Crisp text &amp; vibrant colors.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/whatsapp-dp-profile-picture-resizer</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>WhatsApp DP Resizer Online (Full DP Without Cropping) – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize photo for WhatsApp DP (Profile Picture) without cropping. Fit full photo into 500x500 or 1080x1080 square with white or blurred background.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/facebook-cover-photo-resizer</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Facebook Cover Photo Resizer (820x312 px) – Free Tool – FreeImageResize.online</image:title>
+      <image:caption>Resize images for Facebook profile cover (820x312 px) and Facebook page banner without awkward cropping or blurriness.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/linkedin-banner-profile-resizer</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>LinkedIn Banner &amp; Profile Resizer (1584x396 px) – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize professional LinkedIn background banner (1584x396 px) and profile picture (400x400 px). Crisp professional quality.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/x-twitter-header-banner-resizer</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>X (Twitter) Header Banner Resizer (1500x500 px) – Free – FreeImageResize.online</image:title>
+      <image:caption>Resize images to exact 1500x500 px (3:1 aspect ratio) for X / Twitter profile header banner. Free, fast, and in-browser.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/compress-jpg-to-100kb</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Compress JPG to 100KB Online – Free JPEG Reducer – FreeImageResize.online</image:title>
+      <image:caption>Reduce JPG/JPEG file size to 100KB or under 100KB online. Fast, secure, in-browser compression with zero server upload.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/reduce-png-size</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Reduce PNG Size Online – Free PNG Compressor Tool – FreeImageResize.online</image:title>
+      <image:caption>Compress PNG images online without losing transparent background or clarity. Free, client-side, unlimited batch processing.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/webp-to-jpg</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Convert WebP to JPG Online – Free High-Quality Converter – FreeImageResize.online</image:title>
+      <image:caption>Convert WebP images to standard JPG format online. No upload limits, no software installation, completely private in your browser.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/png-to-jpg</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Convert PNG to JPG Online – Free In-Browser Converter – FreeImageResize.online</image:title>
+      <image:caption>Convert PNG to JPG online. Automatically fills transparent background with clean white for government forms and official portals.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/jpg-to-webp</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Convert JPG to WebP Online – Free Modern Image Converter – FreeImageResize.online</image:title>
+      <image:caption>Convert JPG photos to modern Google WebP format. Reduce image weight by 30-50% with zero visible quality loss. Boost Google PageSpeed score.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/avif-to-jpg</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Convert AVIF to JPG Online – Free High-Speed Converter – FreeImageResize.online</image:title>
+      <image:caption>Convert modern AVIF images to standard JPG format in your browser. No software required, 100% private and free.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/heic-to-jpg</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Convert HEIC to JPG Online – Free iPhone Photo Converter – FreeImageResize.online</image:title>
+      <image:caption>Convert Apple iPhone HEIC/HEIF photos to standard JPG format online. Fast client-side decoding with zero file upload to any server.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/compress-image-for-email</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Compress Image for Email Attachment Online – Free Tool – FreeImageResize.online</image:title>
+      <image:caption>Reduce photo file size for Gmail, Outlook, and Yahoo email attachments. Avoid mail bounce-backs with instant browser compression.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/blog/ssc-photo-signature-resize-guide</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>SSC Photo and Signature Size Guide (20KB - 50KB) – Step-by-Step – FreeImageResize.online</image:title>
+      <image:caption>Complete guide on how to resize photograph (20KB - 50KB) and signature (10KB - 20KB) for SSC CGL, CHSL, MTS, and GD online applications without rejection.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/blog/govt-job-photo-upload-error-fixes</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Govt Job Photo Upload Error: How to Fix (SSC, UPSC, Bank, Railway) – FreeImageResize.online</image:title>
+      <image:caption>Encountering photo or signature upload errors on govt recruitment portals? Learn how to fix dimension mismatch, file size exceeded, and invalid format errors.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/blog/how-to-scan-resize-signature-to-20kb</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>How to Scan &amp; Resize Signature to 20KB Online (Clean White Background) – FreeImageResize.online</image:title>
+      <image:caption>Step-by-step tutorial to photograph, clean, and resize a handwritten signature to 10KB - 20KB in JPG format using your phone. Free &amp; private.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/blog/indian-passport-photo-specifications-guide</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Indian Passport Photo Specifications &amp; Size Guide (35x45 mm) – FreeImageResize.online</image:title>
+      <image:caption>Complete official guidelines for Indian Passport photograph: 35x45 mm dimensions, 70-80% face coverage, white background, and Passport Seva online upload tips.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/blog/how-to-reduce-image-size-without-losing-quality</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>How to Reduce Image Size Without Losing Quality – Complete Guide – FreeImageResize.online</image:title>
+      <image:caption>Learn how lossy vs lossless compression, chroma subsampling, EXIF metadata stripping, and resolution scaling work to reduce image KB without visual degradation.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.freeimageresize.online/blog/jpg-vs-png-vs-webp-guide</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>JPG vs PNG vs WebP Guide: Comparison, Differences &amp; Best Uses – FreeImageResize.online</image:title>
+      <image:caption>Complete technical comparison between JPG, PNG, and WebP image formats. Learn which format to choose for govt forms, web speed, transparency, and photos.</image:caption>
+    </image:image>
   </url>
 </urlset>

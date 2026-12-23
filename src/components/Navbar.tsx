@@ -62,9 +62,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
         
         {/* Brand Logo */}
-        <div 
-          onClick={() => onNavigate('home')}
-          className="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer group select-none min-w-0 shrink-0"
+        <a 
+          href="/"
+          onClick={(e) => { e.preventDefault(); onNavigate('home'); }}
+          className="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer group select-none min-w-0 shrink-0 no-underline"
           id="nav-brand-logo"
         >
           <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform duration-200 shrink-0">
@@ -83,28 +84,30 @@ export const Navbar: React.FC<NavbarProps> = ({
               {t('tagline')}
             </p>
           </div>
-        </div>
+        </a>
 
         {/* Desktop Navigation */}
         <nav className="hidden xl:flex items-center gap-1">
-          <button
+          <a
+            href="/"
             id="nav-btn-home"
-            onClick={() => onNavigate('home')}
-            className={`px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition-colors ${
+            onClick={(e) => { e.preventDefault(); onNavigate('home'); }}
+            className={`px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition-colors no-underline ${
               currentRoute === 'home' || currentRoute === ''
                 ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
             {t('home')}
-          </button>
+          </a>
 
           {navLinks.map((link) => (
-            <button
+            <a
               key={link.route}
+              href={`/${link.route === 'home' ? '' : link.route}`}
               id={`nav-btn-${link.route}`}
-              onClick={() => onNavigate(link.route)}
-              className={`px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition-colors relative flex items-center gap-1.5 ${
+              onClick={(e) => { e.preventDefault(); onNavigate(link.route); }}
+              className={`px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition-colors relative flex items-center gap-1.5 no-underline ${
                 currentRoute === link.route
                   ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -119,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {link.badge}
                 </span>
               )}
-            </button>
+            </a>
           ))}
         </nav>
 
@@ -184,28 +187,32 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
         <div className="xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-5 space-y-2 shadow-lg animate-in slide-in-from-top duration-200 max-h-[85vh] overflow-y-auto">
-          <button
-            onClick={() => {
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
               onNavigate('home');
               setIsMobileMenuOpen(false);
             }}
-            className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold ${
+            className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold block no-underline ${
               currentRoute === 'home' || currentRoute === ''
                 ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50'
                 : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
             {t('home')}
-          </button>
+          </a>
 
           {navLinks.map((link) => (
-            <button
+            <a
               key={link.route}
-              onClick={() => {
+              href={`/${link.route === 'home' ? '' : link.route}`}
+              onClick={(e) => {
+                e.preventDefault();
                 onNavigate(link.route);
                 setIsMobileMenuOpen(false);
               }}
-              className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center justify-between ${
+              className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center justify-between no-underline ${
                 currentRoute === link.route
                   ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50'
                   : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -222,7 +229,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {link.badge}
                 </span>
               )}
-            </button>
+            </a>
           ))}
 
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">

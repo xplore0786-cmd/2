@@ -42,34 +42,34 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h4>
             <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
               <li>
-                <button onClick={() => onNavigate('ssc-photo-signature-resize')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
-                  SSC Photo & Signature (20-50KB)
-                </button>
+                <a href="/ssc-photo-signature-resize" onClick={(e) => { e.preventDefault(); onNavigate('ssc-photo-signature-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
+                  SSC Photo &amp; Signature (20-50KB)
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('upsc-photo-signature-resize')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
-                  UPSC Photo & Signature
-                </button>
+                <a href="/upsc-photo-signature-resize" onClick={(e) => { e.preventDefault(); onNavigate('upsc-photo-signature-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
+                  UPSC Photo &amp; Signature
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('ibps-photo-signature-thumb-declaration')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/ibps-photo-signature-thumb-declaration" onClick={(e) => { e.preventDefault(); onNavigate('ibps-photo-signature-thumb-declaration'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   IBPS PO / Clerk / RRB
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('sbi-po-clerk-photo-signature-resize')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
-                  SBI PO & Clerk Resizer
-                </button>
+                <a href="/sbi-po-clerk-photo-signature-resize" onClick={(e) => { e.preventDefault(); onNavigate('sbi-po-clerk-photo-signature-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
+                  SBI PO &amp; Clerk Resizer
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('rrb-railway-photo-signature-resize')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/rrb-railway-photo-signature-resize" onClick={(e) => { e.preventDefault(); onNavigate('rrb-railway-photo-signature-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   Railway RRB Photo (30-70KB)
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('govt-jobs')} className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                <a href="/govt-jobs" onClick={(e) => { e.preventDefault(); onNavigate('govt-jobs'); }} className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline block">
                   All Govt Job Tools →
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -77,41 +77,41 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Col 3: Passport, Visa & ID */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">
-              Passport, Visa & ID
+              Passport, Visa &amp; ID
             </h4>
             <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
               <li>
-                <button onClick={() => onNavigate('indian-passport-photo-resize')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/indian-passport-photo-resize" onClick={(e) => { e.preventDefault(); onNavigate('indian-passport-photo-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   Indian Passport (35x45 mm)
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('passport-seva-photo-signature-upload')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/passport-seva-photo-signature-upload" onClick={(e) => { e.preventDefault(); onNavigate('passport-seva-photo-signature-upload'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   Passport Seva Online Portal
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('us-visa-photo-resize')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/us-visa-photo-resize" onClick={(e) => { e.preventDefault(); onNavigate('us-visa-photo-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   US Visa (2x2 inch / 600x600 px)
-                </button>
+                </a>
               </li>
               <li>
-                <a href="/pan-card-photo-signature-resize" onClick={(e) => { e.preventDefault(); onNavigate('pan-card-photo-signature-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/pan-card-photo-signature-resize" onClick={(e) => { e.preventDefault(); onNavigate('pan-card-photo-signature-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   PAN Card (NSDL / UTIITSL)
                 </a>
               </li>
               <li>
-                <a href="/voter-id-epic-photo-resize" onClick={(e) => { e.preventDefault(); onNavigate('voter-id-epic-photo-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/voter-id-epic-photo-resize" onClick={(e) => { e.preventDefault(); onNavigate('voter-id-epic-photo-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   Voter ID (EPIC) Photo Resizer
                 </a>
               </li>
               <li>
-                <a href="/aadhaar-card-photo-resize" onClick={(e) => { e.preventDefault(); onNavigate('aadhaar-card-photo-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/aadhaar-card-photo-resize" onClick={(e) => { e.preventDefault(); onNavigate('aadhaar-card-photo-resize'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   Aadhaar Card Photo Resizer
                 </a>
               </li>
               <li>
-                <a href="/passport-photo" onClick={(e) => { e.preventDefault(); onNavigate('passport-photo'); }} className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                <a href="/passport-photo" onClick={(e) => { e.preventDefault(); onNavigate('passport-photo'); }} className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline block">
                   All Passport &amp; ID Tools →
                 </a>
               </li>
@@ -121,38 +121,38 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Col 4: Target KB & Formats */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">
-              Resize to KB & Converters
+              Resize to KB &amp; Converters
             </h4>
             <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
               <li>
-                <button onClick={() => onNavigate('resize-image-to-20kb')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/resize-image-to-20kb" onClick={(e) => { e.preventDefault(); onNavigate('resize-image-to-20kb'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   Resize to 20 KB
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('resize-image-to-50kb')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/resize-image-to-50kb" onClick={(e) => { e.preventDefault(); onNavigate('resize-image-to-50kb'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   Resize to 50 KB
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('resize-image-to-100kb')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/resize-image-to-100kb" onClick={(e) => { e.preventDefault(); onNavigate('resize-image-to-100kb'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   Resize to 100 KB
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('webp-to-jpg')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/webp-to-jpg" onClick={(e) => { e.preventDefault(); onNavigate('webp-to-jpg'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   WebP to JPG Converter
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('png-to-jpg')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left">
+                <a href="/png-to-jpg" onClick={(e) => { e.preventDefault(); onNavigate('png-to-jpg'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left block">
                   PNG to JPG (White Background)
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('resize-by-size')} className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
-                  All KB & Size Tools →
-                </button>
+                <a href="/resize-by-size" onClick={(e) => { e.preventDefault(); onNavigate('resize-by-size'); }} className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline block">
+                  All KB &amp; Size Tools →
+                </a>
               </li>
             </ul>
           </div>
@@ -160,42 +160,43 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Col 5: Legal, About & Support */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">
-              Information & Legal
+              Information &amp; Legal
             </h4>
             <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
               <li>
-                <button 
-                  onClick={() => onNavigate('support')}
+                <a 
+                  href="/support"
+                  onClick={(e) => { e.preventDefault(); onNavigate('support'); }}
                   className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-bold text-rose-600 dark:text-rose-400 inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
                   <span>Support Project (UPI / Tip)</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('about')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <a href="/about" onClick={(e) => { e.preventDefault(); onNavigate('about'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors block">
                   About Us
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('disclaimer')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <a href="/disclaimer" onClick={(e) => { e.preventDefault(); onNavigate('disclaimer'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors block">
                   Official Disclaimer
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('privacy-policy')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); onNavigate('privacy-policy'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors block">
                   Privacy Policy (Client-Side)
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('terms')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <a href="/terms" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors block">
                   Terms of Service
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('contact')} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate('contact'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors block">
                   Contact Support
-                </button>
+                </a>
               </li>
               <li className="pt-2">
                 <LanguageSwitcher compact={false} />

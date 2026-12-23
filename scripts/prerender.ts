@@ -437,7 +437,7 @@ function prerenderRoute(templateHtml: string, routeInfo: RouteInfo): string {
 
   // Robots meta
   const robotsMeta = routeInfo.verified 
-    ? '<meta name="robots" content="index, follow">' 
+    ? '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">' 
     : '<meta name="robots" content="noindex, follow">';
 
   // 1. JSON-LD Graph Construction (Complete for EVERY page)
@@ -580,6 +580,89 @@ function prerenderRoute(templateHtml: string, routeInfo: RouteInfo): string {
         }
       },
       'mainEntityOfPage': { '@type': 'WebPage', '@id': canonicalUrl }
+    });
+  }
+
+  // WebApplication & HowTo schema for Preset pages
+  if (!isHome && !routeInfo.hubCategory && !routeInfo.isBlogHub && !routeInfo.isArticle) {
+    graph.push({
+      '@type': 'WebApplication',
+      '@id': `${canonicalUrl}#webapp`,
+      'name': routeInfo.title,
+      'url': canonicalUrl,
+      'description': routeInfo.description,
+      'applicationCategory': 'MultimediaApplication',
+      'operatingSystem': 'All',
+      'browserRequirements': 'Requires JavaScript. Requires HTML5 Canvas.',
+      'offers': {
+        '@type': 'Offer',
+        'price': '0',
+        'priceCurrency': 'USD'
+      },
+      'featureList': [
+        'Client-side in-browser image compression',
+        'Target KB optimizer',
+        'Govt job & identity photo formatting',
+        'Direct browser download with zero server uploads'
+      ]
+    });
+
+    if (routeInfo.steps && routeInfo.steps.length > 0) {
+      graph.push({
+        '@type': 'HowTo',
+        '@id': `${canonicalUrl}#howto`,
+        'name': `How to resize photo and signature for ${routeInfo.h1}`,
+        'description': routeInfo.intro || routeInfo.description,
+        'step': routeInfo.steps.map((step, idx) => ({
+          '@type': 'HowToStep',
+          'position': idx + 1,
+          'name': `Step ${idx + 1}`,
+          'text': step
+        }))
+      });
+    }
+  }
+
+  // ItemList schema on Hub pages
+  if (routeInfo.hubCategory) {
+    let presetsToRender: Preset[] = [];
+    if (routeInfo.hubCategory === 'govt-jobs') {
+      presetsToRender = PRESETS.filter(p => p.category === 'govt-jobs');
+    } else if (routeInfo.hubCategory === 'passport-id') {
+      presetsToRender = PRESETS.filter(p => p.category === 'passport-id');
+    } else if (routeInfo.hubCategory === 'resize-by-size') {
+      presetsToRender = PRESETS.filter(p => p.category === 'resize-to-kb' || p.category === 'dimensions');
+    } else if (routeInfo.hubCategory === 'social') {
+      presetsToRender = PRESETS.filter(p => p.category === 'social');
+    }
+
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#itemlist`,
+      'name': routeInfo.h1,
+      'description': routeInfo.description,
+      'itemListElement': presetsToRender.map((p, idx) => ({
+        '@type': 'ListItem',
+        'position': idx + 1,
+        'url': `${SITE_URL}/${p.slug}`,
+        'name': p.title
+      }))
+    });
+  }
+
+  // ItemList schema on Blog Hub
+  if (routeInfo.isBlogHub) {
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#itemlist`,
+      'name': routeInfo.h1,
+      'description': routeInfo.description,
+      'itemListElement': BLOG_POSTS.map((post, idx) => ({
+        '@type': 'ListItem',
+        'position': idx + 1,
+        'url': `${SITE_URL}/blog/${post.slug}`,
+        'name': post.title
+      }))
     });
   }
 
@@ -827,12 +910,12 @@ function prerenderRoute(templateHtml: string, routeInfo: RouteInfo): string {
   html = html.replace(/<meta property="og:url"[^>]*>/i, `<meta property="og:url" content="${canonicalUrl}" />`);
   html = html.replace(/<meta property="og:title"[^>]*>/i, `<meta property="og:title" content="${routeInfo.title}" />`);
   html = html.replace(/<meta property="og:description"[^>]*>/i, `<meta property="og:description" content="${routeInfo.description}" />`);
-  html = html.replace(/<meta property="og:image"[^>]*>/i, `<meta property="og:image" content="/og-default.png" />`);
+  html = html.replace(/<meta property="og:image"[^>]*>/i, `<meta property="og:image" content="/og-default.png" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta property="og:image:alt" content="${routeInfo.title}" />\n    <meta property="og:locale" content="en_US" />`);
 
   // Replace Twitter
   html = html.replace(/<meta name="twitter:title"[^>]*>/i, `<meta name="twitter:title" content="${routeInfo.title}" />`);
   html = html.replace(/<meta name="twitter:description"[^>]*>/i, `<meta name="twitter:description" content="${routeInfo.description}" />`);
-  html = html.replace(/<meta name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="/og-default.png" />`);
+  html = html.replace(/<meta name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="/og-default.png" />\n    <meta name="twitter:creator" content="@FreeImageResize" />`);
 
   // Replace or inject JSON-LD: remove existing static JSON-LD script from template
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, '');
@@ -847,11 +930,22 @@ function prerenderRoute(templateHtml: string, routeInfo: RouteInfo): string {
   return html;
 }
 
-// 2. Generate sitemap.xml
+// 2. Generate sitemap.xml with Google Image Sitemap Extension
 function generateSitemap(): string {
   const verifiedRoutes = routes.filter(r => r.verified);
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
-  xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+  xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
+
+  const escapeXml = (str: string) => str.replace(/[<>&'"]/g, c => {
+    switch (c) {
+      case '<': return '&lt;';
+      case '>': return '&gt;';
+      case '&': return '&amp;';
+      case '\'': return '&apos;';
+      case '"': return '&quot;';
+      default: return c;
+    }
+  });
 
   for (const r of verifiedRoutes) {
     const loc = r.route ? `${SITE_URL}/${r.route}` : `${SITE_URL}/`;
@@ -862,6 +956,11 @@ function generateSitemap(): string {
     xml += `    <lastmod>${r.lastmod}</lastmod>\n`;
     xml += `    <changefreq>${changefreq}</changefreq>\n`;
     xml += `    <priority>${priority}</priority>\n`;
+    xml += `    <image:image>\n`;
+    xml += `      <image:loc>${SITE_URL}/og-default.png</image:loc>\n`;
+    xml += `      <image:title>${escapeXml(r.title)}</image:title>\n`;
+    xml += `      <image:caption>${escapeXml(r.description)}</image:caption>\n`;
+    xml += `    </image:image>\n`;
     xml += `  </url>\n`;
   }
 
@@ -869,9 +968,9 @@ function generateSitemap(): string {
   return xml;
 }
 
-// 3. Generate robots.txt
+// 3. Generate robots.txt with Host and Crawl Guidelines
 function generateRobots(): string {
-  return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+  return `User-agent: *\nAllow: /\nDisallow: /pricing\n\nSitemap: ${SITE_URL}/sitemap.xml\nHost: ${SITE_URL}\n`;
 }
 
 // Main execution
