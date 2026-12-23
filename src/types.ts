@@ -72,7 +72,6 @@ export type StaticPageRoute =
   | 'social-media-sizes'
   | 'blog'
   | 'pricing'
-  | 'support'
   | 'about'
   | 'disclaimer'
   | 'privacy-policy' 

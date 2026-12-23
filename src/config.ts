@@ -13,11 +13,3 @@ export const GA4_MEASUREMENT_ID = ''; // Google Analytics 4 Measurement ID place
 export const TELEGRAM_COMMUNITY_URL = 'https://t.me/freeimageresize';
 export const WHATSAPP_COMMUNITY_URL = 'https://chat.whatsapp.com/placeholder';
 
-// Support / Voluntary Donation Config
-export const SUPPORT_CONFIG = {
-  upiId: 'freeimageresize@upi',
-  payeeName: 'FreeImageResize Support',
-  buyMeACoffeeUrl: 'https://buymeacoffee.com/freeimageresize',
-  qrImagePlaceholder: '/support-upi-qr.svg',
-  supportEmail: 'support@freeimageresize.online',
-};

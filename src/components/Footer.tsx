@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Heart, Zap, Lock, Cpu, Globe, AlertTriangle } from 'lucide-react';
+import { ShieldCheck, Zap, Lock, Cpu, Globe, AlertTriangle } from 'lucide-react';
 import { useI18n } from '../lib/i18n';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { SHOW_PRO, SITE_NAME } from '../config';
@@ -157,22 +157,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Col 5: Legal, About & Support */}
+          {/* Col 5: Legal & About */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">
               Information &amp; Legal
             </h4>
             <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
-              <li>
-                <a 
-                  href="/support"
-                  onClick={(e) => { e.preventDefault(); onNavigate('support'); }}
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-bold text-rose-600 dark:text-rose-400 inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
-                  <span>Support Project (UPI / Tip)</span>
-                </a>
-              </li>
               <li>
                 <a href="/about" onClick={(e) => { e.preventDefault(); onNavigate('about'); }} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors block">
                   About Us

@@ -122,17 +122,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.freeimageresize.online/support</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
-      <image:title>Support FreeImageResize (UPI / Tip) – FreeImageResize.online</image:title>
-      <image:caption>Support our free, independent tool. Help keep image resizing unlimited and free for students and job applicants across India.</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.freeimageresize.online/ssc-photo-signature-resize</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -713,6 +702,17 @@
       <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
       <image:title>JPG vs PNG vs WebP Guide: Comparison, Differences &amp; Best Uses – FreeImageResize.online</image:title>
       <image:caption>Complete technical comparison between JPG, PNG, and WebP image formats. Learn which format to choose for govt forms, web speed, transparency, and photos.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.freeimageresize.online/blog/govt-job-photo-upload-fixes</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.freeimageresize.online/og-default.png</image:loc>
+      <image:title>Govt Job Photo Upload Error: How to Fix (SSC, UPSC, Bank, Railway) – FreeImageResize.online</image:title>
+      <image:caption>Encountering photo or signature upload errors on govt recruitment portals? Learn how to fix dimension mismatch, file size exceeded, and invalid format errors.</image:caption>
     </image:image>
   </url>
 </urlset>

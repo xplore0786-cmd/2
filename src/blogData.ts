@@ -540,5 +540,9 @@ Developed by Google, WebP provides cutting-edge compression algorithms that comb
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
-  return BLOG_POSTS.find(post => post.slug === slug);
+  const clean = slug.replace(/^blog\//, '').replace(/\/$/, '');
+  if (clean === 'govt-job-photo-upload-fixes' || clean === 'govt-job-photo-upload-error-fixes') {
+    return BLOG_POSTS.find(post => post.slug === 'govt-job-photo-upload-error-fixes');
+  }
+  return BLOG_POSTS.find(post => post.slug === clean);
 }

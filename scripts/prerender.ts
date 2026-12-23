@@ -247,15 +247,6 @@ routes.push({
   lastmod: '2026-10-05',
 });
 
-routes.push({
-  route: 'support',
-  title: `Support FreeImageResize (UPI / Tip) – ${SITE_NAME}`,
-  h1: 'Support FreeImageResize',
-  description: 'Support our free, independent tool. Help keep image resizing unlimited and free for students and job applicants across India.',
-  intro: 'FreeImageResize is and will always remain 100% free and unlimited. Built to help students and job aspirants across India and globally resize photos & signatures.',
-  verified: true,
-  lastmod: '2026-10-05',
-});
 
 // All Presets
 for (const preset of PRESETS) {
@@ -299,6 +290,28 @@ for (const post of BLOG_POSTS) {
     isArticle: true,
     publishedDate: post.publishedDate,
     lastmod: post.publishedDate,
+  });
+}
+
+// Also alias blog/govt-job-photo-upload-fixes to ensure both URLs work seamlessly
+const errorFixesPost = BLOG_POSTS.find(p => p.slug === 'govt-job-photo-upload-error-fixes');
+if (errorFixesPost) {
+  routes.push({
+    route: 'blog/govt-job-photo-upload-fixes',
+    title: `${errorFixesPost.metaTitle} – ${SITE_NAME}`,
+    h1: errorFixesPost.h1,
+    postTitle: errorFixesPost.title,
+    description: errorFixesPost.metaDescription,
+    intro: errorFixesPost.excerpt,
+    articleContent: errorFixesPost.content,
+    author: errorFixesPost.author,
+    readTime: errorFixesPost.readTime,
+    relatedTools: errorFixesPost.relatedTools,
+    faqs: errorFixesPost.faqs,
+    verified: true,
+    isArticle: true,
+    publishedDate: errorFixesPost.publishedDate,
+    lastmod: errorFixesPost.publishedDate,
   });
 }
 
@@ -681,7 +694,6 @@ function prerenderRoute(templateHtml: string, routeInfo: RouteInfo): string {
         <a href="/resize-by-size" style="text-decoration:none;color:#475569;font-weight:600;">Resize to KB</a>
         <a href="/social-media-sizes" style="text-decoration:none;color:#475569;font-weight:600;">Social Sizes</a>
         <a href="/blog" style="text-decoration:none;color:#475569;font-weight:600;">Blog</a>
-        <a href="/support" style="text-decoration:none;color:#e11d48;font-weight:700;">Support (UPI)</a>
       </nav>
     </header>
 
@@ -870,7 +882,6 @@ function prerenderRoute(templateHtml: string, routeInfo: RouteInfo): string {
         <a href="/terms" style="color:#64748b;text-decoration:none;">Terms</a>
         <a href="/disclaimer" style="color:#64748b;text-decoration:none;">Disclaimer</a>
         <a href="/contact" style="color:#64748b;text-decoration:none;">Contact</a>
-        <a href="/support" style="color:#e11d48;font-weight:700;text-decoration:none;">Support (UPI)</a>
       </div>
     </footer>
   `;
@@ -910,19 +921,27 @@ function prerenderRoute(templateHtml: string, routeInfo: RouteInfo): string {
   html = html.replace(/<meta property="og:url"[^>]*>/i, `<meta property="og:url" content="${canonicalUrl}" />`);
   html = html.replace(/<meta property="og:title"[^>]*>/i, `<meta property="og:title" content="${routeInfo.title}" />`);
   html = html.replace(/<meta property="og:description"[^>]*>/i, `<meta property="og:description" content="${routeInfo.description}" />`);
-  html = html.replace(/<meta property="og:image"[^>]*>/i, `<meta property="og:image" content="/og-default.png" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta property="og:image:alt" content="${routeInfo.title}" />\n    <meta property="og:locale" content="en_US" />`);
+  html = html.replace(/<meta property="og:image"[^>]*>/i, `<meta property="og:image" content="/og-default.png" />`);
+  html = html.replace(/<meta property="og:image:alt"[^>]*>/i, `<meta property="og:image:alt" content="${routeInfo.title}" />`);
 
   // Replace Twitter
   html = html.replace(/<meta name="twitter:title"[^>]*>/i, `<meta name="twitter:title" content="${routeInfo.title}" />`);
   html = html.replace(/<meta name="twitter:description"[^>]*>/i, `<meta name="twitter:description" content="${routeInfo.description}" />`);
-  html = html.replace(/<meta name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="/og-default.png" />\n    <meta name="twitter:creator" content="@FreeImageResize" />`);
+  html = html.replace(/<meta name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="/og-default.png" />`);
 
   // Replace or inject JSON-LD: remove existing static JSON-LD script from template
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, '');
   html = html.replace(/<script type="application\/ld\+json" id="dynamic-jsonld">[\s\S]*?<\/script>/i, '');
 
-  // Inject robots & fresh per-route dynamic JSON-LD in head
-  html = html.replace('</head>', `    ${robotsMeta}\n    ${jsonLdScript}\n  </head>`);
+  // Replace existing robots meta tag or inject it
+  if (/<meta name="robots"[^>]*>/i.test(html)) {
+    html = html.replace(/<meta name="robots"[^>]*>/i, robotsMeta);
+  } else {
+    html = html.replace('</head>', `    ${robotsMeta}\n  </head>`);
+  }
+
+  // Inject fresh per-route dynamic JSON-LD in head
+  html = html.replace('</head>', `    ${jsonLdScript}\n  </head>`);
 
   // Inject prerendered semantic content inside <div id="root">
   html = html.replace('<div id="root"></div>', `<div id="root">${noscriptContent}</div>`);
@@ -1013,10 +1032,7 @@ export async function runPrerender() {
     fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
   }
 
-  console.log(`[prerender] Successfully generated static HTML files for all ${routes.length} routes!`);
-  console.log(`[prerender] Total generated routes: ${generatedRoutesList.length}`);
-  console.log(`[prerender] Generated routes list:`);
-  generatedRoutesList.forEach((rt, idx) => console.log(`  ${idx + 1}. ${rt}`));
+  console.log(`[prerender] Successfully generated static HTML files for all ${routes.length} routes.`);
   console.log(`[prerender] sitemap.xml and robots.txt generated successfully.`);
 }
 

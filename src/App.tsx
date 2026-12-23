@@ -21,7 +21,6 @@ const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then(m 
 const TermsPage = lazy(() => import('./pages/TermsPage').then(m => ({ default: m.TermsPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
 const PricingPage = lazy(() => import('./pages/PricingPage').then(m => ({ default: m.PricingPage })));
-const SupportPage = lazy(() => import('./pages/SupportPage').then(m => ({ default: m.SupportPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 const ImageSizeReducerPage = lazy(() => import('./pages/ImageSizeReducerPage').then(m => ({ default: m.ImageSizeReducerPage })));
 const JpgCompressorPage = lazy(() => import('./pages/JpgCompressorPage').then(m => ({ default: m.JpgCompressorPage })));
@@ -304,17 +303,6 @@ export default function App() {
         });
         break;
 
-      case 'support':
-        updatePageMeta({
-          title: `Support FreeImageResize (UPI / Tip) – ${SITE_NAME}`,
-          description: 'Support our free, independent tool. Help keep image resizing unlimited and free for students and job applicants across India.',
-          path: 'support',
-          breadcrumbs: [
-            { name: 'Home', url: '/' },
-            { name: 'Support', url: '/support' }
-          ]
-        });
-        break;
 
       case 'pricing':
         updatePageMeta({
@@ -582,9 +570,6 @@ export default function App() {
 
       case 'contact':
         return <ContactPage onNavigate={handleNavigate} />;
-
-      case 'support':
-        return <SupportPage onNavigate={handleNavigate} />;
 
       case 'pricing':
         return <PricingPage onNavigate={handleNavigate} />;

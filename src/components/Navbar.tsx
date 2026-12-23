@@ -7,7 +7,6 @@ import {
   Image as ImageIcon, 
   Menu, 
   X, 
-  Heart,
   Crown
 } from 'lucide-react';
 import { PageRoute } from '../types';
@@ -42,19 +41,24 @@ export const Navbar: React.FC<NavbarProps> = ({
     openUpgradeModal 
   } = useSubscription();
 
+  interface NavLinkItem {
+    label: string;
+    route: string;
+    badge?: string;
+  }
+
   // Explicit Phase 3 Navigation Requirement:
-  // Home | Govt Jobs | Passport Photo | Resize to KB | Social Sizes | Blog | Support (plus language toggle)
-  const navLinks = [
+  // Home | Govt Jobs | Passport Photo | Resize to KB | Social Sizes | Blog (plus language toggle)
+  const navLinks: NavLinkItem[] = [
     { label: t('govtJobs'), route: 'govt-jobs' },
     { label: t('passportPhoto'), route: 'passport-photo' },
     { label: t('resizeToKb'), route: 'resize-by-size' },
     { label: t('socialSizes'), route: 'social-media-sizes' },
     { label: t('blog'), route: 'blog' },
-    { label: t('support'), route: 'support', badge: 'Free', isHeart: true },
   ];
 
   if (SHOW_PRO) {
-    navLinks.push({ label: 'Pro Plans', route: 'pricing', badge: 'Pro', isHeart: false });
+    navLinks.push({ label: 'Pro Plans', route: 'pricing', badge: 'Pro' });
   }
 
   return (
@@ -113,9 +117,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
-              {link.isHeart && (
-                <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 shrink-0" />
-              )}
               <span>{link.label}</span>
               {link.badge && (
                 <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-extrabold">
@@ -219,9 +220,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               <div className="flex items-center gap-2">
-                {link.isHeart && (
-                  <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
-                )}
                 <span>{link.label}</span>
               </div>
               {link.badge && (

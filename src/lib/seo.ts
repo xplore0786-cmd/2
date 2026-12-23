@@ -13,7 +13,7 @@ export interface FaqItem {
 export interface SeoMetaProps {
   title: string;
   description: string;
-  path: string; // e.g. '' for home, 'ssc-photo-signature-resize', 'support'
+  path: string; // e.g. '' for home, 'ssc-photo-signature-resize'
   ogType?: 'website' | 'article';
   ogImage?: string;
   noindex?: boolean;
