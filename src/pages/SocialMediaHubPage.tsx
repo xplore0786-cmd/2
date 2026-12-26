@@ -36,7 +36,7 @@ export const SocialMediaHubPage: React.FC<SocialMediaHubPageProps> = ({ onNaviga
   return (
     <div className="max-w-5xl mx-auto space-y-12 py-6 sm:py-10">
       
-      {/* Header */}
+      {/* Header with High-Intent H1 and SEO Keywords */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
           <Share2 className="w-3.5 h-3.5" />
@@ -44,38 +44,84 @@ export const SocialMediaHubPage: React.FC<SocialMediaHubPageProps> = ({ onNaviga
         </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-          Social Media Image Resizers
+          Social Media Image Resizer &amp; Optimizer (Instagram 1080x1080, YouTube Thumbnail 1280x720, WhatsApp DP)
         </h1>
 
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          Optimize and format your images for Instagram posts and stories, YouTube thumbnails (1280x720 under 2MB), full WhatsApp profile pictures (DP) without cropping, Facebook covers, LinkedIn banners, and X headers.
+          Optimize, crop, and format your graphics for Instagram feed posts (1080x1080) and stories (1080x1920), YouTube custom video thumbnails (1280x720 under 2MB), full WhatsApp profile pictures (DP) without cropping, Facebook covers, LinkedIn banners, and X headers. 100% free with no watermarks or server uploads.
         </p>
       </div>
 
-      {/* Unique In-Depth Intro (250+ Words) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed space-y-4 shadow-sm">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-          Why Precise Social Media Image Dimensions and Compression Matter
-        </h2>
-        <p>
-          In the modern social media ecosystem, visual content is the primary driver of digital engagement, brand perception, and click-through performance across platforms like Instagram, YouTube, WhatsApp, Facebook, LinkedIn, and X (formerly Twitter). However, each social platform employs distinct compression algorithms, viewport aspect ratios, and strict file weight restrictions that can severely degrade the visual quality of unoptimized photos.
-        </p>
-        <p>
-          When you upload an oversized image to Instagram, YouTube, or WhatsApp, the platform's automated image ingestion pipeline forcefully downsamples and recompresses the file. This aggressive automated recompression frequently introduces unsightly JPEG artifacts, muddy color gradients, and awkward automated cropping that slices through facial features, typography, or critical compositional details. For example, YouTube thumbnails mandate an exact 16:9 widescreen ratio (1280x720 pixels) capped strictly at 2 MB; exceeding this limit results in failed uploads. Meanwhile, Instagram feeds favor the 1:1 square (1080x1080 pixels) or 4:5 portrait (1080x1350 pixels) format, and WhatsApp profile photos require a square crop to prevent annoying circular cutoff.
-        </p>
-        <p>
-          FreeImageResize provides purpose-built, zero-compromise social media presets calibrated to the exact pixel dimensions and compression parameters demanded by each network. Instead of wrestling with complicated desktop photo editing suites or risking mobile upload errors, you can format, crop, and compress your banners, stories, posts, and thumbnails directly in your web browser. All image processing executes locally on your device using HTML5 Canvas, ensuring instant exports, zero server latency, and 100% privacy.
-        </p>
+      {/* Structured SEO Guide with H2 and H3s */}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed space-y-6 shadow-sm">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-3">
+            Master Social Media Image Dimensions for Maximum Engagement and Reach
+          </h2>
+          <p>
+            In the modern social media ecosystem, visual content is the primary driver of digital engagement, brand perception, and click-through performance across platforms like Instagram, YouTube, WhatsApp, Facebook, LinkedIn, and X (formerly Twitter). However, each social platform employs distinct compression algorithms, viewport aspect ratios, and strict file weight restrictions that can severely degrade the visual quality of unoptimized photos.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <Share2 className="w-4 h-4 text-indigo-500" />
+              <span>Instagram Posts &amp; Stories</span>
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Optimal square posts: <strong>1080 x 1080 px (1:1)</strong>; vertical portraits: <strong>1080 x 1350 px (4:5)</strong>; and full-screen vertical stories/reels: <strong>1080 x 1920 px (9:16)</strong>.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <FileCheck className="w-4 h-4 text-rose-500" />
+              <span>YouTube Thumbnails (&lt;2MB)</span>
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              YouTube Studio strictly enforces <strong>1280 x 720 px (16:9)</strong> capped under <strong>2 MB (2048 KB)</strong>. Our preset automatically downsamples below 2MB while keeping text sharp.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <Share2 className="w-4 h-4 text-emerald-500" />
+              <span>WhatsApp DP (No Crop)</span>
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              WhatsApp profile pictures require a <strong>1:1 square</strong>. Our smart resizer pads rectangular photos so your entire portrait fits into the circular frame without cutting off faces.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            How to Avoid Compression Blur on Instagram, YouTube, and WhatsApp
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            When you upload an oversized image to social networks, their internal transcoding algorithms aggressively crush file weight, introducing muddy color banding and fuzzy typography. By pre-formatting your media to exact native pixel dimensions (such as 1080px width for Instagram and 1280x720px for YouTube), you prevent server-side downsampling and ensure crisp presentation on all screen sizes.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            Square Padding for WhatsApp Profile Pictures (DP) Without Cropping
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            WhatsApp automatically requires users to crop vertical portraits or horizontal group photos into a square frame. Our WhatsApp DP tool automatically centers your original photo on an aesthetically matched square canvas, preserving your complete image from edge to edge with zero lost content.
+          </p>
+        </div>
       </div>
 
       {/* Grid of ALL Social Media Tools via plain <a href> */}
       <div className="space-y-4">
         <div className="border-b border-slate-200 dark:border-slate-800 pb-2">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <FileCheck className="w-5 h-5 text-indigo-500" />
             <span>Select Your Social Media Platform Preset</span>
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
             Browse our dedicated presets to format, crop, and compress graphics for any social network.
           </p>
         </div>
@@ -130,21 +176,57 @@ export const SocialMediaHubPage: React.FC<SocialMediaHubPageProps> = ({ onNaviga
         </div>
       </div>
 
-      {/* FAQs Section */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm">
-        <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+      {/* Why Choose Section with H2 and H3s */}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+          Why Content Creators &amp; Marketers Use FreeImageResize
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Share2 className="w-4 h-4 text-indigo-500" />
+              <span>Pixel-Perfect Aspect Ratio Presets</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Eliminate guesswork with exact dimension presets for Instagram (1:1 &amp; 4:5), YouTube (16:9), WhatsApp (1:1), LinkedIn (4:1), Facebook covers, and X banners.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <FileCheck className="w-4 h-4 text-amber-500" />
+              <span>Zero Watermarks &amp; 100% Free</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Export high-resolution assets without invasive watermarks, sign-up requirements, or hidden subscription paywalls. Enjoy unlimited exports for all personal and commercial projects.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Share2 className="w-4 h-4 text-emerald-500" />
+              <span>Private Client-Side Processing</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Your unreleased graphics, campaign thumbnails, and personal photos remain completely secure on your machine with 100% in-browser HTML5 processing.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* FAQs Section with H2 and H3s */}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-indigo-500" />
-          Frequently Asked Questions About Social Media Dimensions
-        </h3>
-        <div className="space-y-3">
+          <span>Frequently Asked Questions About Social Media Dimensions &amp; Compression</span>
+        </h2>
+        <div className="space-y-4">
           {faqs.map((faq, idx) => (
             <div 
               key={idx} 
-              className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800"
+              className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5"
             >
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1.5">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 {faq.question}
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                 {faq.answer}
               </p>

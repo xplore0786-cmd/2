@@ -7,7 +7,8 @@ import {
   CreditCard,
   CheckCircle2,
   HelpCircle,
-  FileCheck
+  FileCheck,
+  Zap
 } from 'lucide-react';
 
 interface PassportPhotoHubPageProps {
@@ -39,7 +40,7 @@ export const PassportPhotoHubPage: React.FC<PassportPhotoHubPageProps> = ({ onNa
   return (
     <div className="max-w-5xl mx-auto space-y-12 py-6 sm:py-10">
       
-      {/* Header */}
+      {/* Header with High-Intent H1 and SEO Keywords */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
           <Globe className="w-3.5 h-3.5" />
@@ -47,39 +48,87 @@ export const PassportPhotoHubPage: React.FC<PassportPhotoHubPageProps> = ({ onNa
         </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-          Passport Photo, Visa &amp; ID Card Resizers
+          Passport Photo, Visa &amp; ID Card Resizer Online (35x45mm, 2x2 Inch, Voter ID EPIC, PAN)
         </h1>
 
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          Format photos and documents to official government and ICAO biometric specifications for Indian Passports (35x45 mm), Passport Seva portal, US Visas (2x2 inch), Schengen visas, UK visas, Aadhaar, PAN card, and Driving Licences.
+          Format digital photos and signatures to official biometric specifications for Indian Passports (35x45 mm), Passport Seva portal, US Visas (2x2 inch, 600x600 px), Schengen visas, UK visas, Voter ID (EPIC), PAN Card, Aadhaar, and State Driving Licences (Sarathi). 100% free, private in-browser tool with zero server uploads.
         </p>
       </div>
 
-      {/* Unique In-Depth Intro (250+ Words) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed space-y-4 shadow-sm">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-          International Biometric Standards for Passports, Visas &amp; Identity Documents
-        </h2>
-        <p>
-          Official biometric travel and citizenship identification documents—such as national passports, consular tourist and business visas, Permanent Account Number (PAN) cards, Aadhaar cards, Voter ID (EPIC) cards, and state driving licences—must adhere rigorously to international biometric standards codified by the International Civil Aviation Organization (ICAO Doc 9303). Modern automated border inspection gates (e-Gates), high-throughput airport biometric scanners, and diplomatic consular review systems rely heavily on automated facial recognition software to match live traveler geometry against digital photos stored in microchips and government databases.
-        </p>
-        <p>
-          Even trivial photographic defects—such as improper head tilt, an unacceptable face-to-frame coverage ratio, reflections or glare across spectacles, faint background shadows, or non-compliant digital resolutions—cause immediate administrative rejections at Passport Seva Kendras (PSK), Post Office Passport Seva Kendras (POPSK), VFS Global visa application centers, or during online DS-160 visa portal processing. For instance, Indian passport and Schengen visa standards require an exact 35 mm by 45 mm dimension with the applicant face occupying between 70% and 80% of the vertical frame against an off-white background. In contrast, United States visa guidelines demand a 2 inch by 2 inch (600x600 pixels) square image under 240 KB with zero eyeglasses allowed under any circumstances.
-        </p>
-        <p>
-          FreeImageResize delivers precision-engineered digital formatting templates for every major international visa authority and Indian identity portal. Our smart browser-based engine automatically calibrates physical measurements into print-perfect 300 DPI pixel dimensions, crops to the required aspect ratio, and optimizes output JPEG quality to ensure guaranteed compliance. Most importantly, because our zero-upload architecture runs entirely client-side on your local device, your sensitive biometric photographs remain strictly private and secure.
-        </p>
+      {/* Structured SEO Guide with H2 and H3s */}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed space-y-6 shadow-sm">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-3">
+            Official Biometric Photo Standards for Passports, Visas &amp; National ID Cards
+          </h2>
+          <p>
+            Official biometric travel and citizenship identification documents—such as national passports, consular tourist and business visas, Permanent Account Number (PAN) cards, Aadhaar cards, Voter ID (EPIC) cards, and state driving licences—must adhere rigorously to international biometric standards codified by the International Civil Aviation Organization (ICAO Doc 9303). Modern automated border inspection gates (e-Gates), high-throughput airport biometric scanners, and diplomatic consular review systems rely heavily on automated facial recognition software to match live traveler geometry against digital photos stored in microchips and government databases.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <Globe className="w-4 h-4 text-indigo-500" />
+              <span>Indian Passport (35 x 45 mm)</span>
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              MEA Passport Seva requires <strong>35 mm x 45 mm</strong> (413 x 531 px at 300 DPI). The applicant's face must occupy <strong>70% – 80%</strong> of the frame against a clean white background.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <CreditCard className="w-4 h-4 text-amber-500" />
+              <span>US Visa (2 x 2 Inch Square)</span>
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              US Department of State DS-160 mandates a <strong>2 x 2 inch (600 x 600 px)</strong> square under 240 KB. Eyeglasses, headphones, and decorative headwear are strictly forbidden.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-emerald-500" />
+              <span>Voter ID &amp; PAN Card</span>
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Voter ID (EPIC portal) accepts <strong>3.5 x 4.5 cm under 50KB</strong>, and NSDL/UTIITSL PAN cards require <strong>213 x 213 px (300 DPI) under 50KB</strong> and signature under 20KB.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            How to Create Biometric Compliant Passport Photos on Mobile Without a Studio
+          </h3>
+          <ol className="list-decimal list-inside space-y-2 text-sm text-slate-600 dark:text-slate-400 pl-1">
+            <li><strong>Capture Against a Light Wall:</strong> Stand 2-3 feet in front of a smooth white or light grey wall facing a natural light source (e.g. opposite a window) to eliminate harsh neck and cheek shadows.</li>
+            <li><strong>Neutral Expression &amp; Direct Eye Contact:</strong> Keep both eyes open, mouth closed with a neutral expression, and look straight into the camera lens with ears fully uncovered.</li>
+            <li><strong>Upload to FreeImageResize:</strong> Select your specific passport or visa preset below. Our tool auto-calibrates the 70–80% face framing, enforces the correct aspect ratio, and exports compliant JPEG files under mandated kilobyte limits.</li>
+          </ol>
+        </div>
+
+        <div>
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            Critical ICAO Rules: Background Color, Facial Proportion &amp; Lighting Standards
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Biometric scanning gates flag images with poor contrast, uneven lighting, or tilted posture. FreeImageResize automatically ensures your photos conform to International Civil Aviation Organization (ICAO Doc 9303) rules, keeping digital artifacts to zero and guaranteeing acceptance at VFS Global, Passport Seva Kendras, and international consulates.
+          </p>
+        </div>
       </div>
 
       {/* Grid of ALL Passport & ID Tools with plain <a href> */}
       <div className="space-y-4">
         <div className="border-b border-slate-200 dark:border-slate-800 pb-2">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <CreditCard className="w-5 h-5 text-indigo-500" />
             <span>Select Your Passport, Visa or ID Document Tool</span>
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Browse our dedicated biometric presets to crop, convert, and format photos and signatures.
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Browse our dedicated biometric presets to crop, convert, and format photos and signatures for international travel and official identity cards.
           </p>
         </div>
 
@@ -133,21 +182,57 @@ export const PassportPhotoHubPage: React.FC<PassportPhotoHubPageProps> = ({ onNa
         </div>
       </div>
 
-      {/* FAQs Section */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm">
-        <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+      {/* Why Choose Section with H2 and H3s */}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+          Why Choose FreeImageResize for Passport &amp; Biometric Photo Formatting
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-indigo-500" />
+              <span>Guaranteed Biometric Compliance</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Every preset is configured strictly according to official embassy and government portal mandates, ensuring high acceptance rates at Passport Seva Kendras, VFS Global, and online visa portals.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Zap className="w-4 h-4 text-amber-500" />
+              <span>300 DPI Print-Ready Resolution</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Converts physical millimeter and centimeter specifications to exact 300 DPI digital pixel values (e.g. 413x531 px for Indian Passports) for ultra-sharp physical printing and online upload.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+              <span>Total Client-Side Privacy</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Biometric photographs contain sensitive facial landmark data. Our 100% in-browser processing guarantees that your personal photos never leave your device or get stored in the cloud.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* FAQs Section with H2 and H3s */}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-indigo-500" />
-          Frequently Asked Questions About Passport &amp; Visa Photos
-        </h3>
-        <div className="space-y-3">
+          <span>Frequently Asked Questions About Passport, Visa &amp; Identity Card Photo Resizing</span>
+        </h2>
+        <div className="space-y-4">
           {faqs.map((faq, idx) => (
             <div 
               key={idx} 
-              className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800"
+              className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5"
             >
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1.5">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 {faq.question}
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                 {faq.answer}
               </p>

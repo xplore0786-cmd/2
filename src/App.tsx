@@ -180,8 +180,8 @@ export default function App() {
 
       case 'govt-jobs':
         updatePageMeta({
-          title: `Govt Job Photo & Signature Resizers (SSC, UPSC, IBPS, Railways) – ${SITE_NAME}`,
-          description: 'Resize photo and signature for SSC, UPSC, Bank PO/Clerk, Railway RRB, and Police recruitment forms online. Free and client-side private.',
+          title: `Govt Job Photo & Signature Resizer Online (SSC, UPSC, IBPS, Railways) – ${SITE_NAME}`,
+          description: 'Quickly crop, compress, and resize photos, signatures, thumb impressions, and handwritten declarations for SSC (CGL, CHSL, MTS, GD), UPSC, IBPS, SBI, Railway (RRB), State PSCs, NEET, and Police recruitment forms online. 100% free and in-browser.',
           path: 'govt-jobs',
           breadcrumbs: [
             { name: 'Home', url: '/' },
@@ -193,8 +193,8 @@ export default function App() {
 
       case 'passport-photo':
         updatePageMeta({
-          title: `Passport Photo, Voter ID (EPIC) & ID Card Resizers (35x45mm, US Visa, PAN) – ${SITE_NAME}`,
-          description: 'Format passport, Voter ID (EPIC), and visa photos to official dimensions: 35x45 mm, 2x2 inch, 600x600 px, PAN card, and Aadhaar card. 100% free and in-browser.',
+          title: `Passport Photo, Visa & ID Card Resizer Online (35x45mm, US Visa, Voter ID, PAN) – ${SITE_NAME}`,
+          description: 'Format digital photos and signatures to official biometric specifications for Indian Passports (35x45 mm), Passport Seva portal, US Visas (2x2 inch, 600x600 px), Schengen visas, UK visas, Voter ID (EPIC), PAN Card, and Aadhaar. 100% free with zero server uploads.',
           path: 'passport-photo',
           breadcrumbs: [
             { name: 'Home', url: '/' },
@@ -206,8 +206,8 @@ export default function App() {
 
       case 'resize-by-size':
         updatePageMeta({
-          title: `Resize Image by KB Size & Dimensions (10KB, 20KB, 50KB, 100KB, 1080x1080) – ${SITE_NAME}`,
-          description: 'Compress images to exact kilobyte limits (10KB to 1MB) or resize to custom dimensions, percentages, and centimeters at 300 DPI.',
+          title: `Resize Images by KB Size & Dimensions Online (10KB, 20KB, 50KB, 100KB, 200KB, 1080x1080) – ${SITE_NAME}`,
+          description: 'Compress JPG, PNG, WebP, and HEIC images to exact target kilobyte thresholds (10KB to 1MB) or scale to custom pixel resolutions, percentage ratios, and physical print centimeters or inches at 300 DPI.',
           path: 'resize-by-size',
           breadcrumbs: [
             { name: 'Home', url: '/' },
@@ -219,8 +219,8 @@ export default function App() {
 
       case 'social-media-sizes':
         updatePageMeta({
-          title: `Social Media Image Resizer (Instagram, YouTube Thumbnail, WhatsApp DP) – ${SITE_NAME}`,
-          description: 'Resize images for Instagram posts (1080x1080) & stories (1080x1920), YouTube thumbnails (1280x720 under 2MB), WhatsApp DP, Facebook cover, and LinkedIn banners.',
+          title: `Social Media Image Resizer & Optimizer (Instagram 1080x1080, YouTube Thumbnail 1280x720, WhatsApp DP) – ${SITE_NAME}`,
+          description: 'Optimize, crop, and format your graphics for Instagram feed posts (1080x1080) and stories (1080x1920), YouTube custom video thumbnails (1280x720 under 2MB), full WhatsApp profile pictures (DP) without cropping, Facebook covers, LinkedIn banners, and X headers.',
           path: 'social-media-sizes',
           breadcrumbs: [
             { name: 'Home', url: '/' },

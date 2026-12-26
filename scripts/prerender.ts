@@ -51,9 +51,9 @@ routes.push({
 // Hub 1: Govt Jobs
 routes.push({
   route: 'govt-jobs',
-  title: `Govt Job Photo & Signature Resizers (SSC, UPSC, IBPS, Railways) – ${SITE_NAME}`,
-  h1: 'Govt Job Photo & Signature Resizers',
-  description: 'Resize photo and signature for SSC, UPSC, Bank PO/Clerk, Railway RRB, and Police recruitment forms online. Free and client-side private.',
+  title: `Govt Job Photo & Signature Resizer Online (SSC, UPSC, IBPS, Railways) – ${SITE_NAME}`,
+  h1: 'Govt Job Photo & Signature Resizer Online (SSC, UPSC, IBPS, Railways, Police Exams)',
+  description: 'Quickly crop, compress, and resize photos, signatures, thumb impressions, and handwritten declarations for SSC (CGL, CHSL, MTS, GD), UPSC, IBPS, SBI, Railway (RRB), State PSCs, NEET, and Police recruitment forms online. 100% free and in-browser.',
   intro: `Every year, millions of ambitious aspirants across India prepare and apply for competitive central and state government recruitment examinations. These include high-stakes recruitment drives conducted by the Staff Selection Commission (SSC CGL, CHSL, MTS, CPO, GD Constable), Union Public Service Commission (UPSC Civil Services CSE, NDA, CDS, CMS), Institute of Banking Personnel Selection (IBPS PO, Clerk, SO, RRB), State Bank of India (SBI PO and Clerk), Railway Recruitment Boards (RRB NTPC, Group D, ALP, Technician), National Testing Agency (NEET, JEE, UGC NET), and numerous State Public Service Commissions such as BPSC, UPPSC, MPSC, TNPSC, and RPSC.
 
 Because government job portals handle tens of millions of concurrent candidate registrations on high-traffic days, recruitment servers strictly enforce programmatic validation checks on every uploaded document. Applicant photographs must strictly comply with precise pixel dimensions, aspect ratios, and kilobyte weight ceilings, while handwritten signatures, left thumb impressions, and handwritten declarations must fall within even stricter boundary thresholds. If your uploaded JPEG image is merely one single kilobyte larger than the mandated limit, or if inappropriate aspect ratio stretching distorts key facial landmarks, the submission portal immediately triggers fatal validation errors or disqualifies your application form.
@@ -85,9 +85,9 @@ Historically, job seekers were forced to visit crowded local cyber cafes or purc
 // Hub 2: Passport Photo
 routes.push({
   route: 'passport-photo',
-  title: `Passport Photo, Voter ID (EPIC) & ID Card Resizers (35x45mm, US Visa, PAN) – ${SITE_NAME}`,
-  h1: 'Passport Photo & ID Card Resizers',
-  description: 'Format passport, Voter ID (EPIC), and visa photos to official dimensions: 35x45 mm, 2x2 inch, 600x600 px, PAN card, and Aadhaar card. 100% free and in-browser.',
+  title: `Passport Photo, Visa & ID Card Resizer Online (35x45mm, US Visa, Voter ID, PAN) – ${SITE_NAME}`,
+  h1: 'Passport Photo, Visa & ID Card Resizer Online (35x45mm, 2x2 Inch, Voter ID EPIC, PAN)',
+  description: 'Format digital photos and signatures to official biometric specifications for Indian Passports (35x45 mm), Passport Seva portal, US Visas (2x2 inch, 600x600 px), Schengen visas, UK visas, Voter ID (EPIC), PAN Card, and Aadhaar. 100% free with zero server uploads.',
   intro: `Official biometric travel and citizenship identification documents—such as national passports, consular tourist and business visas, Permanent Account Number (PAN) cards, Aadhaar cards, Voter ID (EPIC) cards, and state driving licences—must adhere rigorously to international biometric standards codified by the International Civil Aviation Organization (ICAO Doc 9303). Modern automated border inspection gates (e-Gates), high-throughput airport biometric scanners, and diplomatic consular review systems rely heavily on automated facial recognition software to match live traveler geometry against digital photos stored in microchips and government databases.
 
 Even trivial photographic defects—such as improper head tilt, an unacceptable face-to-frame coverage ratio, reflections or glare across spectacles, faint background shadows, or non-compliant digital resolutions—cause immediate administrative rejections at Passport Seva Kendras (PSK), Post Office Passport Seva Kendras (POPSK), VFS Global visa application centers, or during online DS-160 visa portal processing. For instance, Indian passport and Schengen visa standards require an exact 35 mm by 45 mm dimension with the applicant face occupying between 70% and 80% of the vertical frame against an off-white background. In contrast, United States visa guidelines demand a 2 inch by 2 inch (600x600 pixels) square image under 240 KB with zero eyeglasses allowed under any circumstances.
@@ -119,9 +119,9 @@ FreeImageResize delivers precision-engineered digital formatting templates for e
 // Hub 3: Resize by Size
 routes.push({
   route: 'resize-by-size',
-  title: `Resize Image by KB Size & Dimensions (10KB, 20KB, 50KB, 100KB, 1080x1080) – ${SITE_NAME}`,
-  h1: 'Resize Images by KB Size & Dimensions',
-  description: 'Compress images to exact kilobyte limits (10KB to 1MB) or resize to custom dimensions, percentages, and centimeters at 300 DPI.',
+  title: `Resize Images by KB Size & Dimensions Online (10KB, 20KB, 50KB, 100KB, 200KB, 1080x1080) – ${SITE_NAME}`,
+  h1: 'Resize Images by KB Size & Dimensions Online (10KB, 20KB, 50KB, 100KB, 200KB, 1080x1080)',
+  description: 'Compress JPG, PNG, WebP, and HEIC images to exact target kilobyte thresholds (10KB to 1MB) or scale to custom pixel resolutions, percentage ratios, and physical print centimeters or inches at 300 DPI.',
   intro: `In the modern digital landscape, image file weight and pixel dimensions dictate whether a digital document will be accepted by an online application portal, display crisply on high-density Retina and OLED screens, or transmit reliably across constrained mobile network bandwidth. High-resolution camera sensors on modern smartphones capture uncompressed photographs ranging from 12 megapixels to over 108 megapixels, generating raw output files that routinely span between 3 megabytes and 25 megabytes.
 
 However, web portals—ranging from competitive university entrance exams and state recruitment forms to corporate human resource portals and web publishing systems—strictly limit file upload sizes to exact kilobyte thresholds like 20KB, 50KB, 100KB, or 200KB. Attempting to upload an image that exceeds these strict ceilings by even a single byte triggers immediate validation failure. Conversely, crude compression tools often degrade images into illegible, blurry artifacts with ruined text readability and muddy artifacts. Generic compression utilities only provide an ambiguous percentage slider, forcing users into tedious trial-and-error cycles.
@@ -153,9 +153,9 @@ FreeImageResize eliminates guesswork through mathematical binary-search compress
 // Hub 4: Social Media Sizes
 routes.push({
   route: 'social-media-sizes',
-  title: `Social Media Image Resizer (Instagram, YouTube Thumbnail, WhatsApp DP) – ${SITE_NAME}`,
-  h1: 'Social Media Image Resizers',
-  description: 'Resize images for Instagram posts (1080x1080) & stories (1080x1920), YouTube thumbnails (1280x720 under 2MB), WhatsApp DP, Facebook cover, and LinkedIn banners.',
+  title: `Social Media Image Resizer & Optimizer (Instagram 1080x1080, YouTube Thumbnail 1280x720, WhatsApp DP) – ${SITE_NAME}`,
+  h1: 'Social Media Image Resizer & Optimizer (Instagram 1080x1080, YouTube Thumbnail 1280x720, WhatsApp DP)',
+  description: 'Optimize, crop, and format your graphics for Instagram feed posts (1080x1080) and stories (1080x1920), YouTube custom video thumbnails (1280x720 under 2MB), full WhatsApp profile pictures (DP) without cropping, Facebook covers, LinkedIn banners, and X headers.',
   intro: `In contemporary digital communication and branding, high-impact visual imagery serves as the primary driver of engagement, creator reach, and conversion across platforms including Instagram, YouTube, WhatsApp, Facebook, LinkedIn, and X (formerly Twitter). However, each social platform employs distinct proprietary compression pipelines, viewport aspect ratios, and strict upload ceilings that can dramatically degrade the quality of improperly formatted digital assets.
 
 When an oversized or incorrectly proportioned graphic is uploaded to Instagram, YouTube, or WhatsApp, the platform automated server pipeline applies aggressive downsampling and lossy recompression. This unmanaged recompression produces severe JPEG compression artifacts, fuzzy typography, faded color palettes, and arbitrary cropping that frequently cuts off facial features or promotional headlines. For instance, YouTube video thumbnails demand an exact 16:9 widescreen layout (1280x720 pixels) capped strictly at 2 megabytes; exceeding this weight causes immediate upload errors in YouTube Studio. Similarly, Instagram rewards 1:1 square (1080x1080 pixels) and 4:5 portrait (1080x1350 pixels) formats, while WhatsApp requires square profile pictures to prevent circular border clipping.
